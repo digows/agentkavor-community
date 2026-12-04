@@ -1,8 +1,8 @@
 schemaVersion: 1
-releaseId: docs-2026-12-03.1
+releaseId: docs-2026-12-03.2
 sourceRepository: digows/agentkavor-community
 currentProductVersion: 3.0.0
-previousReleaseId: docs-2026-11-05.1
+previousReleaseId: docs-2026-12-03.1
 locales:
   - slug: en
     languageTag: en
@@ -45,9 +45,12 @@ navigation:
     documents:
       - coding-agent
       - coding-agent-accounts
+      - provider-handoff
       - agent-kavor
       - coding-agents-and-canvas
       - agents-and-roles
+      - apply-role
+      - reuse-team
   - id: automation
     documents:
       - schedule
@@ -467,6 +470,39 @@ documents:
     status: published
     introducedIn: 1.2.0
     lastVerifiedIn: 1.3.0
+    owner: Kavor
+    searchable: true
+    agentReadable: true
+    translationStatus: complete
+  - id: apply-role
+    kind: guide
+    slug: apply-role
+    path: apply-role.md
+    status: published
+    introducedIn: 3.0.0
+    lastVerifiedIn: 3.0.0
+    owner: Kavor
+    searchable: true
+    agentReadable: true
+    translationStatus: complete
+  - id: reuse-team
+    kind: guide
+    slug: reuse-team
+    path: reuse-team.md
+    status: published
+    introducedIn: 3.0.0
+    lastVerifiedIn: 3.0.0
+    owner: Kavor
+    searchable: true
+    agentReadable: true
+    translationStatus: complete
+  - id: provider-handoff
+    kind: guide
+    slug: provider-handoff
+    path: provider-handoff.md
+    status: published
+    introducedIn: 3.0.0
+    lastVerifiedIn: 3.0.0
     owner: Kavor
     searchable: true
     agentReadable: true
