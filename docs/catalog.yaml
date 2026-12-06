@@ -1,7 +1,7 @@
 schemaVersion: 1
 releaseId: docs-2026-12-06.1
 sourceRepository: digows/agentkavor-community
-currentProductVersion: 3.0.1
+currentProductVersion: 3.0.2
 previousReleaseId: docs-2026-12-04.1
 locales:
   - slug: en
@@ -61,6 +61,22 @@ navigation:
     documents:
       - release-notes
 documents:
+  - id: release-notes-3.0.2
+    kind: release-note
+    slug: release-notes/3.0.2
+    path: release-notes/3.0.2.md
+    status: published
+    introducedIn: 3.0.2
+    lastVerifiedIn: 3.0.2
+    owner: Kavor
+    searchable: true
+    agentReadable: true
+    translationStatus: complete
+    version: 3.0.2
+    publishedAt: 2026-12-06T00:00:00Z
+    prerelease: false
+    sourceUrl: https://github.com/digows/agentkavor-community/releases/tag/v3.0.2
+    sourceBodySha256: 3673d451526d656b20e1dd142f955dbbec5f003644039db0e2d406b760cf6458
   - id: release-notes-3.0.1
     kind: release-note
     slug: release-notes/3.0.1
