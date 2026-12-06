@@ -47,8 +47,8 @@ dans cette liste de création.
 
 ### Choisir le dossier des nouveaux Diagrams
 
-Ouvrez **Workspace Settings → Documentation roots**. Les Specifications et les Diagrams partagent ces racines ; il
-n'existe pas de liste de racines distincte pour les Diagrams.
+Ouvrez **Settings → Details & roots** et utilisez **Documentation roots**. Les Specifications et les Diagrams
+partagent ces racines ; il n'existe pas de liste de racines distincte pour les Diagrams.
 
 Le champ **Diagrams folder** est relatif à la **première Documentation root**. La valeur par défaut est `diagrams` :
 avec la racine `docs`, le résultat est `docs/diagrams/`. Vous pouvez indiquer un dossier imbriqué, comme

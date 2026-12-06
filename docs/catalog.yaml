@@ -54,6 +54,9 @@ navigation:
   - id: automation
     documents:
       - schedule
+  - id: workspaces
+    documents:
+      - settings
   - id: release-notes
     documents:
       - release-notes
@@ -453,6 +456,17 @@ documents:
     status: published
     introducedIn: 1.3.0
     lastVerifiedIn: 2.2.0
+    owner: Kavor
+    searchable: true
+    agentReadable: true
+    translationStatus: complete
+  - id: settings
+    kind: guide
+    slug: settings
+    path: settings.md
+    status: published
+    introducedIn: 3.0.2
+    lastVerifiedIn: 3.0.2
     owner: Kavor
     searchable: true
     agentReadable: true

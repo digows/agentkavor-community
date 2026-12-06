@@ -93,7 +93,8 @@ Un Workspace puede guardar documentación en más de una carpeta. **Documentatio
 para descubrir Specifications y Diagrams. Es útil cuando un proyecto separa decisiones de producto, ingeniería,
 operaciones o módulos.
 
-Abre Workspace Settings y usa **Documentation roots** para añadir, eliminar o reordenar carpetas. Las roots son:
+Abre **Settings → Details & roots** y usa **Documentation roots** para añadir, eliminar o reordenar carpetas.
+Las roots son:
 
 - relativas al directorio del Workspace;
 - ordenadas;
@@ -129,7 +130,7 @@ Specs. El formulario usa la primera root configurada, sin un campo de carpeta ad
 del Workspace, el destino es `docs/`. Arrastrar el elemento de la barra al Canvas conserva la posición elegida hasta
 confirmar la creación.
 
-La misma sección desplegable de Settings contiene **Diagrams folder**, una carpeta relativa a la primera root.
+La misma página de Settings contiene **Diagrams folder**, una carpeta relativa a la primera root.
 Define dónde se crean los nuevos Diagramas, sin cambiar el destino de las Specifications. El valor predeterminado
 `diagrams` produce `docs/diagrams/` con la raíz `docs`; `architecture/diagrams` es un ejemplo de subcarpeta válida.
 El destino calculado aparece en la configuración. Cambiar la carpeta no mueve las fuentes existentes. Consulta

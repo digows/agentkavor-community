@@ -43,8 +43,8 @@ Choose a format to create through the panel. draw.io opens from an existing file
 
 ### Choose the folder for new diagrams
 
-Open **Workspace Settings → Documentation roots**. Specifications and Diagrams share these roots; there is no separate
-list of Diagram roots.
+Open **Settings → Details & roots** and use **Documentation roots**. Specifications and Diagrams share these roots;
+there is no separate list of Diagram roots.
 
 The **Diagrams folder** field is relative to the **first Documentation root**. The default is `diagrams`: with the
 `docs` root, the result is `docs/diagrams/`. You can enter a nested folder, such as `architecture/diagrams`, and check

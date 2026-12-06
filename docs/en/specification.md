@@ -90,7 +90,7 @@ contract can clarify it; another implements; an independent Reviewer compares th
 A Workspace can keep documentation in more than one folder. **Documentation roots** are shared discovery roots for
 Specifications and Diagrams. This helps when a project separates product, engineering, operations, or module decisions.
 
-Open Workspace Settings and use **Documentation roots** to add, remove, or reorder folders. Roots are:
+Open **Settings → Details & roots** and use **Documentation roots** to add, remove, or reorder folders. Roots are:
 
 - relative to the Workspace directory;
 - ordered;
@@ -124,7 +124,7 @@ To create through the interface, the **Spec** toolbar action opens inline creati
 The form uses the first configured root without an additional folder field; with Workspace defaults, the destination
 is `docs/`. Dragging the toolbar item onto the Canvas preserves the chosen position until you confirm creation.
 
-The same Settings disclosure contains **Diagrams folder**, a folder relative to the first root. It determines where
+The same Settings page contains **Diagrams folder**, a folder relative to the first root. It determines where
 new Diagrams are created without changing the destination for Specifications. The default `diagrams` results in
 `docs/diagrams/` with the `docs` root; `architecture/diagrams` is an example of a valid subfolder. Settings shows the
 calculated destination. Changing the folder does not move existing sources. See [Diagrams](./diagrams.md) for creation,

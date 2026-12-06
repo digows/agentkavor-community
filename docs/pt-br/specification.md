@@ -92,7 +92,8 @@ Um Workspace pode manter documentação em mais de uma pasta. **Documentation ro
 pela descoberta de Specifications e Diagrams. Isso ajuda quando um projeto separa decisões por produto, engenharia,
 operações ou módulos.
 
-Abra Workspace Settings e use **Documentation roots** para adicionar, remover ou reordenar as pastas. As roots são:
+Abra **Settings → Details & roots** e use **Documentation roots** para adicionar, remover ou reordenar as pastas.
+As roots são:
 
 - relativas ao diretório do Workspace;
 - ordenadas;
@@ -127,7 +128,7 @@ Para criar pela interface, a ação **Spec** na toolbar abre a criação inline 
 O formulário usa a primeira root configurada, sem um campo de pasta adicional; com o padrão do Workspace, o destino
 é `docs/`. Arrastar o item da toolbar para o Canvas preserva a posição escolhida até confirmar a criação.
 
-O mesmo disclosure de Settings contém **Diagrams folder**, uma pasta relativa à primeira root. Ela define onde novos
+A mesma página de Settings contém **Diagrams folder**, uma pasta relativa à primeira root. Ela define onde novos
 Diagramas são criados, sem alterar o destino das Specifications. O padrão `diagrams` resulta em `docs/diagrams/` com
 a raiz `docs`; `architecture/diagrams` é um exemplo de subpasta válida. O destino calculado aparece na configuração.
 Mudar a pasta não move fontes existentes. Veja [Diagramas](./diagrams.md) para criação, descoberta e exemplos.

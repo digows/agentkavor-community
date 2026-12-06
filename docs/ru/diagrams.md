@@ -43,8 +43,8 @@ canonicalUrl: https://agentkavor.com/ru/docs/diagrams
 
 ### Выберите папку для новых диаграмм
 
-Откройте **Workspace Settings → Documentation roots**. Specifications и Diagrams используют общие корневые папки;
-отдельного списка корней для Diagrams нет.
+Откройте **Settings → Details & roots** и используйте **Documentation roots**. Specifications и Diagrams используют
+общие корневые папки; отдельного списка корней для Diagrams нет.
 
 Поле **Diagrams folder** задаётся относительно **первой Documentation root**. По умолчанию это `diagrams`: при корне
 `docs` получается `docs/diagrams/`. Можно указать вложенную папку, например `architecture/diagrams`, и проверить
