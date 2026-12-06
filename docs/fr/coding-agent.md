@@ -84,6 +84,67 @@ répondre à d’autres dialogues de manière générale.
 
 En cas d’échec, lisez l’erreur avant de réessayer. Corrigez le répertoire manquant, l’installation, l’authentification ou l’autre prérequis indiqué, puis utilisez **Retry**. Une nouvelle tentative n’est ni la session précédente ni la preuve que la tâche a été exécutée.
 
+## Mettez en hibernation les CodingAgents inactifs
+
+L’hibernation libère la mémoire d’un CodingAgent que personne n’utilise et le ramène, dans la même session, lorsqu’il
+est nécessaire. Hiberner est le même Shutdown que d’habitude, et se réveiller le même Start : la reprise de la session
+et le choix du compte suivent les règles normales de démarrage.
+
+L’hibernation est désactivée par défaut. Pour l’activer dans tous les Workspaces :
+
+1. Ouvrez **Settings → Agents**.
+2. Activez **Hibernate idle CodingAgents**.
+3. Dans **After idle for**, choisissez 1 h, 2 h, 4 h, 8 h ou 24 h. À l’activation, 2 h est déjà sélectionné.
+
+Chaque CodingAgent peut avoir sa propre règle. Dans l’onglet **Session** des paramètres du CodingAgent, le champ
+**Hibernate when idle** propose **Use Kavor setting**, la valeur par défaut qui affiche le réglage actuel, **Never** ou
+l’une des durées de la liste. Ce choix s’applique même lorsque le paramètre de Kavor est désactivé et prend effet
+immédiatement.
+
+### Ce qui compte comme inactif
+
+Un CodingAgent est inactif lorsque, pendant toute la durée choisie, il n’y a eu ni tour, ni saisie de votre part dans
+le terminal, ni message livré, ni événement de hook du provider. Ouvrir le CodingAgent ou lui donner le focus remet le
+décompte à zéro.
+
+Il n’hiberne jamais tant qu’il :
+
+- travaille ou a du travail en arrière-plan ;
+- a une question ou une approbation en attente ;
+- a un message retenu ou en file d’attente qui lui est destiné ;
+- est en plein changement de provider ou de compte.
+
+Lorsque cela prend fin, le décompte doit de nouveau atteindre la durée complète.
+
+### Comment il apparaît en hibernation
+
+Le statut affiche **Hibernated** avec un anneau vide. Le dernier écran est estompé, avec **Hibernated** et
+**Click or type to wake** au centre. Cet écran n’apparaît que tant que Kavor reste ouvert : après un redémarrage de
+Kavor, la zone affiche seulement le badge **Hibernated**. Dans le tableau d’état, un CodingAgent en hibernation compte
+comme Idle.
+
+Un CodingAgent en hibernation le reste lorsque Kavor redémarre ; Kavor ne le démarre pas à l’ouverture.
+
+### Ce qui le réveille
+
+- cliquer dessus, lui donner le focus ou taper dans la zone du terminal. Ce que vous tapez pendant son réveil est
+  conservé et envoyé dès que la session est prête ;
+- un message d’un autre CodingAgent ;
+- un message de Chat qui arrive par un Channel ;
+- un Trigger ou une autre opération de Kavor qui a besoin qu’il soit en cours d’exécution.
+
+Pendant le réveil, le statut affiche **Waking…**. Un message destiné à un CodingAgent en hibernation démarre le
+destinataire, attend qu’il soit prêt et est livré une seule fois, avec le même mode de livraison et les mêmes
+Guardrails que pour un destinataire en cours d’exécution. Un message retenu ne le réveille pas ; il se réveille
+lorsque vous l’approuvez.
+
+Un CodingAgent que vous avez arrêté avec **Shutdown** n’est réveillé ni par les messages ni par les Triggers. Pour le
+Chat, il continue de répondre qu’il faut utiliser `/start`.
+
+Si le démarrage échoue, le CodingAgent affiche l’erreur réelle, comme pour tout échec de démarrage, et reste arrêté.
+Le message qui a tenté de le réveiller échoue avec cette erreur, visible pour l’expéditeur, et les suivants restent en
+file d’attente jusqu’à ce que quelque chose le démarre.
+
 ## Démarrer sans confirmation de confiance
 
 **Skip trust prompts** évite que le démarrage interactif géré par Kavor s’interrompe pour vous demander si vous faites

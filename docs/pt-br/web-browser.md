@@ -154,6 +154,25 @@ aberto ou desligado são preservadas; trocar de Workspace ou remontar a interfac
 Uma página ativa pode continuar disponível ao agente fora do Canvas visível. Isso não exige manter todas as páginas
 e processos abertos: use Shutdown quando quiser encerrar aquela sessão, em vez de presumir que sair da tela a encerra.
 
+### Páginas em segundo plano podem hibernar
+
+A hibernação de páginas vem desligada. Para ligá-la, abra **Settings → Web Browser**, ligue
+**Hibernate background pages** e escolha o tempo: 1 h, 2 h, 4 h, 8 h ou 24 h. Ao ligar, 2 h já vem selecionado. A
+configuração vale para todos os WebBrowsers; não há uma regra por Node.
+
+Uma aba hiberna quando, durante todo o tempo escolhido, não foi a aba visível de um WebBrowser na tela e nenhum
+agente a operou. Uma aba que toca áudio, tem um download em andamento ou um diálogo aberto nunca hiberna.
+
+- **O que fica:** o endereço, o título e o ícone da aba, e os cookies e dados de sites do perfil.
+- **O que se perde:** o estado da página, como um formulário preenchido ou uma conexão ativa, e as regras de rede
+  que um agente instalou nela. O histórico de voltar e avançar não é garantido. Um pedido de permissão ainda sem
+  resposta é negado, e essa negação não fica lembrada.
+
+A aba recarrega o endereço quando fica visível ou quando um agente a opera. Na tela, ela mostra o endereço e
+**Reloading…** até a página aparecer; enquanto a recarga não pode começar, por exemplo com a janela escondida, mostra
+**Reloads when you open it**. Uma operação de agente espera a página carregar e então roda. Se o agente precisava de
+regras de rede, ele as instala de novo.
+
 ### Primeiro observe, depois aja
 
 Antes de controlar uma página, o agente deve consultar o estado atual. Refs obtidas em um snapshot são temporárias e

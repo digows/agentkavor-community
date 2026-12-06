@@ -144,6 +144,25 @@ Al cambiar de Workspace en la misma ventana, Kavor conserva la página presentad
 operándola mientras otro Workspace está visible. Cerrar la pestaña, eliminar el Node o terminar la sesión acaba esa
 continuidad.
 
+### Las páginas en segundo plano pueden hibernar
+
+La hibernación de páginas viene desactivada. Para activarla, abre **Settings → Web Browser**, activa
+**Hibernate background pages** y elige el tiempo: 1 h, 2 h, 4 h, 8 h o 24 h. Al activarla, 2 h ya viene seleccionado.
+La configuración se aplica a todos los WebBrowsers; no hay una regla por Node.
+
+Una pestaña hiberna cuando, durante todo el tiempo elegido, no fue la pestaña visible de un WebBrowser en pantalla y
+ningún agente la operó. Una pestaña que reproduce audio, tiene una descarga en curso o un diálogo abierto nunca hiberna.
+
+- **Lo que queda:** la dirección, el título y el icono de la pestaña, y las cookies y los datos de sitios del perfil.
+- **Lo que se pierde:** el estado de la página, como un formulario rellenado o una conexión activa, y las reglas de
+  red que un agente instaló en ella. El historial de atrás y adelante no está garantizado. Una solicitud de permiso aún
+  sin respuesta se deniega, y esa denegación no queda recordada.
+
+La pestaña recarga la dirección cuando se vuelve visible o cuando un agente la opera. En pantalla, muestra la dirección
+y **Reloading…** hasta que aparece la página; mientras la recarga no puede empezar, por ejemplo con la ventana oculta,
+muestra **Reloads when you open it**. Una operación de agente espera a que la página cargue y luego se ejecuta. Si el
+agente necesitaba reglas de red, las instala de nuevo.
+
 ## Connection y Guardrail
 
 El par directo CodingAgent + WebBrowser coloca el browser en el componente alcanzable del agente. El grafo puede incluir

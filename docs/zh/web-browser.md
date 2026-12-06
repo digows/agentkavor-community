@@ -129,6 +129,17 @@ snapshot 可能省略 cross-origin frame，console 和网络历史也有界限�
 在同一窗口切换 Workspace 时，Kavor 会保留当前页面。即使另一个 Workspace 可见，连接的 CodingAgent 也可以
 继续操作该页面。关闭标签页、删除 Node 或结束 session 会终止这种连续性。
 
+### 后台页面可以休眠
+
+页面休眠默认关闭。要开启它，请打开 **Settings → Web Browser**，开启 **Hibernate background pages** 并选择时长：1 h、2 h、4 h、8 h 或 24 h。开启时默认已选中 2 h。该设置适用于所有 WebBrowsers；没有按 Node 设置的规则。
+
+在所选的整段时间内，如果某个标签页一直不是屏幕上某个 WebBrowser 的可见标签页，也没有任何智能体操作过它，该标签页就会休眠。正在播放音频、有进行中的下载或打开了对话框的标签页永远不会休眠。
+
+- **保留的内容：** 标签页的地址、标题和图标，以及 profile 中的 cookies 和站点数据。
+- **丢失的内容：** 页面状态（例如已填写的表单或活动连接），以及智能体在该页面上安装的网络规则。不保证后退和前进历史可用。尚未回答的权限请求会被拒绝，且这次拒绝不会被记住。
+
+当标签页变为可见或有智能体操作它时，它会重新加载该地址。在屏幕上，它会显示地址和 **Reloading…**，直到页面出现；当重新加载无法开始时（例如窗口被隐藏），会显示 **Reloads when you open it**。智能体操作会等待页面加载完成后再运行。如果智能体需要网络规则，它会重新安装这些规则。
+
 ## Connection 与 Guardrail
 
 直接的 CodingAgent + WebBrowser pair 会把 browser 放入 agent 可达的组件。图中还可以通过有效路径包含

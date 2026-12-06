@@ -147,6 +147,26 @@ Lors d'un changement de Workspace dans la même fenêtre, Kavor conserve la page
 à l'utiliser pendant qu'un autre Workspace est visible. Fermer l'onglet, supprimer le Node ou terminer la session met
 fin à cette continuité.
 
+### Les pages en arrière-plan peuvent hiberner
+
+L'hibernation des pages est désactivée par défaut. Pour l'activer, ouvrez **Settings → Web Browser**, activez
+**Hibernate background pages** et choisissez la durée : 1 h, 2 h, 4 h, 8 h ou 24 h. À l'activation, 2 h est déjà
+sélectionné. Le paramètre s'applique à tous les WebBrowsers ; il n'existe pas de règle par Node.
+
+Un onglet hiberne lorsque, pendant toute la durée choisie, il n'a pas été l'onglet visible d'un WebBrowser à l'écran
+et qu'aucun agent ne l'a manipulé. Un onglet qui joue de l'audio, a un téléchargement en cours ou un dialogue ouvert
+n'hiberne jamais.
+
+- **Ce qui reste :** l'adresse, le titre et l'icône de l'onglet, ainsi que les cookies et données de sites du profil.
+- **Ce qui est perdu :** l'état de la page, comme un formulaire rempli ou une connexion active, et les règles réseau
+  qu'un agent y a installées. L'historique de navigation précédente et suivante n'est pas garanti. Une demande de
+  permission encore sans réponse est refusée, et ce refus n'est pas mémorisé.
+
+L'onglet recharge l'adresse lorsqu'il devient visible ou qu'un agent le manipule. À l'écran, il affiche l'adresse et
+**Reloading…** jusqu'à ce que la page apparaisse ; tant que le rechargement ne peut pas commencer, par exemple
+lorsque la fenêtre est masquée, il affiche **Reloads when you open it**. Une opération d'agent attend le chargement
+de la page, puis s'exécute. Si l'agent avait besoin de règles réseau, il les installe à nouveau.
+
 ## Connection et Guardrail
 
 La paire directe CodingAgent + WebBrowser place le browser dans le composant atteignable de l'agent. Le graphe peut

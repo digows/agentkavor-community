@@ -74,6 +74,57 @@ Kavor 会显示准备阶段，并报告 provider 已就绪或启动失败。认�
 
 启动失败时，先阅读错误，再决定是否重试。修复缺失目录、安装、认证或提示的其他前置条件后，使用 **Retry**。新的尝试不等于之前的会话，也不能证明任务已经执行。
 
+## 让空闲 CodingAgents 休眠
+
+休眠会释放无人使用的 CodingAgent 所占用的内存，并在需要时让它回到同一会话。休眠就是平常的 Shutdown，
+唤醒就是平常的 Start：恢复的会话和账户选择遵循正常的启动规则。
+
+休眠默认关闭。要在所有 Workspaces 中开启它：
+
+1. 打开 **Settings → Agents**。
+2. 开启 **Hibernate idle CodingAgents**。
+3. 在 **After idle for** 中选择 1 h、2 h、4 h、8 h 或 24 h。开启时默认已选中 2 h。
+
+每个 CodingAgent 都可以有自己的规则。在 CodingAgent 设置的 **Session** 标签页中，**Hibernate when idle** 字段提供
+**Use Kavor setting**（默认值，会显示当前值）、**Never** 或列表中的某个时长。即使 Kavor 设置处于关闭状态，此选择仍然有效，并立即生效。
+
+### 什么算作空闲
+
+在所选的整段时间内，如果没有 turn、没有你在终端中的输入、没有已投递的消息，也没有 provider 的 hook 事件，
+CodingAgent 即处于空闲状态。打开或聚焦 CodingAgent 会重新开始计时。
+
+在以下情况下，它永远不会休眠：
+
+- 正在工作或有后台任务；
+- 有待回答的问题或待处理的审批；
+- 有发给它的、投递被保留或仍在队列中的消息；
+- 正在切换 provider 或账户。
+
+这些情况结束后，计时必须重新累计到完整时长。
+
+### 休眠时如何显示
+
+状态显示 **Hibernated** 和一个空心圆环。最后的画面会变暗，中央显示 **Hibernated** 和
+**Click or type to wake**。只有 Kavor 保持打开时才会显示该画面：重启 Kavor 后，该区域只显示 **Hibernated** 标记。
+在状态面板中，休眠的 CodingAgent 计为 Idle。
+
+Kavor 重启后，休眠的 CodingAgent 仍保持休眠；Kavor 打开时不会启动它。
+
+### 什么会唤醒它
+
+- 点击它、聚焦它或在终端区域输入。唤醒期间输入的内容会被暂存，并在会话就绪后立即发送；
+- 来自另一个 CodingAgent 的消息；
+- 通过 Channel 到达的 Chat 消息；
+- 需要它处于运行状态的 Trigger 或其他 Kavor 操作。
+
+唤醒期间，状态显示 **Waking…**。发给休眠 CodingAgent 的消息会启动接收者，等待它就绪，然后投递一次，
+投递模式和 Guardrails 与运行中的接收者相同。投递被保留的消息不会唤醒它；你批准该消息后，它才会唤醒。
+
+你用 **Shutdown** 关闭的 CodingAgent 不会被消息或 Triggers 唤醒。对于 Chat，它仍会回复需要使用 `/start`。
+
+如果启动失败，CodingAgent 会像任何启动失败一样显示真实错误，并保持停止。尝试唤醒它的消息会以该错误失败，
+发送者可以看到这个错误；后续消息会留在队列中，直到有操作将它启动。
+
 ## 启动时跳过信任提示
 
 **Skip trust prompts** 可避免 Kavor 管理的交互式启动因询问你是否信任文件夹或其 hooks 而暂停。

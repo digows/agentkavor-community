@@ -147,6 +147,25 @@ In Node settings, **Shutdown** closes running pages; **Start** opens the Browser
 
 An active page can remain available to the agent beyond the visible Canvas. This does not require keeping every page and process running: use Shutdown to end that session rather than assuming leaving the screen ends it.
 
+### Background pages can hibernate
+
+Page hibernation is off by default. To turn it on, open **Settings → Web Browser**, turn on
+**Hibernate background pages**, and choose the time: 1 h, 2 h, 4 h, 8 h, or 24 h. When you turn it on, 2 h is already
+selected. The setting applies to every WebBrowser; there is no per-Node rule.
+
+A tab hibernates when, for the whole chosen time, it has not been the visible tab of a WebBrowser on screen and no
+agent has operated it. A tab that is playing audio, has a download in progress, or has an open dialog never hibernates.
+
+- **What is kept:** the tab's address, title, and icon, and the profile's cookies and site data.
+- **What is lost:** the page state, such as a filled-in form or an active connection, and the network rules an agent
+  installed on it. Back and forward history is not guaranteed. A permission request still awaiting an answer is
+  denied, and that denial is not remembered.
+
+The tab reloads its address when it becomes visible or when an agent operates it. On screen, it shows the address and
+**Reloading…** until the page appears; while the reload cannot start, for example when the window is hidden, it shows
+**Reloads when you open it**. An agent operation waits for the page to load and then runs. If the agent needed
+network rules, it installs them again.
+
 ### Observe first, then act
 
 Before controlling a page, the agent should read its current state. Snapshot references are temporary and can expire

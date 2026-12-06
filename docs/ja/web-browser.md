@@ -141,6 +141,17 @@ snapshotはcross-origin frameを省略することがあり、consoleとnetwork 
 同じwindowでWorkspaceを切り替えても、Kavorは表示中のページを維持します。別のWorkspaceが見えている間も接続
 CodingAgentはその状態を操作できます。tabを閉じる、Nodeを削除する、sessionを終了すると継続性は終わります。
 
+### バックグラウンドのページは休止する場合があります
+
+ページの休止は既定で無効です。有効にするには、**Settings → Web Browser** を開き、**Hibernate background pages** を有効にして、時間を 1 h、2 h、4 h、8 h、24 h から選びます。有効にすると、2 h があらかじめ選択されています。この設定はすべての WebBrowsers に適用され、Node ごとのルールはありません。
+
+選択した時間のあいだ、画面上の WebBrowser で表示中のタブにならず、どの agent にも操作されなかったタブは休止します。音声を再生中のタブ、ダウンロードが進行中のタブ、ダイアログが開いているタブは休止しません。
+
+- **残るもの：** タブのアドレス、タイトル、アイコン、およびプロファイルの cookies とサイトデータ。
+- **失われるもの：** フォームの入力内容やアクティブな接続などのページの状態と、agent がそのタブに設定したネットワークルール。戻る・進むの履歴は保証されません。まだ回答されていない権限の要求は拒否され、その拒否は記憶されません。
+
+タブは、表示されたとき、または agent が操作したときにアドレスを再読み込みします。画面上では、ページが表示されるまでアドレスと **Reloading…** を表示します。ウィンドウが隠れているときなど、再読み込みを開始できない間は **Reloads when you open it** を表示します。agent の操作はページの読み込みを待ってから実行されます。agent がネットワークルールを必要としていた場合は、もう一度設定します。
+
 ## ConnectionとGuardrail
 
 直接のCodingAgent + WebBrowser pairはbrowserをagentの到達可能componentに置きます。有効な経路でSpecification、
