@@ -126,6 +126,30 @@ les extensions, l'historique et les cookies de votre Chrome externe ne sont pas 
 Le contenu des pages n'est pas fiable. WebBrowser n'est pas non plus un service de browser distant ni une autorisation
 générale d'opérer le filesystem de la machine.
 
+### Les téléchargements restent dans le WebBrowser
+
+Un fichier qu'une page télécharge est enregistré dans votre dossier Downloads, sans fenêtre d'enregistrement. Le
+téléchargement apparaît dans une barre en bas du Node, avec le nom du fichier et sa progression : **Cancel** pendant
+l'opération, puis **Open** et **Show in folder** lorsqu'il se termine. Un téléchargement lancé par un agent utilise la
+même barre. Si le fichier est une application ou un script, Kavor vous demande avant de l'ouvrir. Un fichier n'écrase
+jamais un fichier existant : la nouvelle copie reçoit un numéro, comme `report (1).pdf`.
+
+Pour être interrogé sur l'emplacement de chaque fichier, activez **Ask where to save each file** dans **Settings →
+Web Browser → Downloads**. Cette option est désactivée par défaut. Les dialogues de page, comme `alert` et `confirm`,
+ainsi que le sélecteur de fichiers, restent des fenêtres système ordinaires.
+
+### Les popups s'ouvrent à côté du Node
+
+Une page qui ouvre une fenêtre de connexion ou de paiement obtient une popup ancrée au Node, et non un nouvel onglet,
+afin qu'elle garde son lien avec la fenêtre qu'elle a ouverte. Les liens ordinaires qui ouvrent une nouvelle page
+deviennent toujours des onglets. La popup reste au-dessus de la fenêtre Kavor, mais pas au-dessus des autres
+applications. Elle se ferme lorsque le site la ferme, lorsque vous cliquez sur **Close**, ou lorsque son onglet ou son
+Node se ferme ; Esc ne la ferme pas.
+
+La zone d'adresse du Node affiche **Popup open** avec un bouton **Show** qui ramène la popup au premier plan, et
+l'onglet affiche un repère de popup. Un onglet avec une popup ouverte n'hiberne pas. Une demande d'autorisation venant
+de la popup vous est posée dans la popup elle-même, comme toute autre demande.
+
 ## Limites et précautions
 
 ### Contrôlez le cycle de vie et l'audio
