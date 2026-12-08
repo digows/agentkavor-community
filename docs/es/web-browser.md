@@ -124,6 +124,30 @@ y cookies del Chrome externo no se reutilizan automáticamente.
 El contenido de las páginas no es confiable. WebBrowser tampoco es un servicio de browser remoto ni un permiso general
 para operar el filesystem de la máquina.
 
+### Las descargas se quedan en el WebBrowser
+
+Un archivo que una página descarga se guarda en tu carpeta Downloads sin un diálogo para guardar. La descarga aparece en
+una barra en la parte inferior del Node, con el nombre del archivo y su progreso: **Cancel** mientras corre, y **Open**
+y **Show in folder** cuando termina. Una descarga iniciada por un agente usa la misma barra. Si el archivo es una
+aplicación o un script, Kavor pregunta antes de abrirlo. Un archivo nunca sobrescribe uno existente; la copia nueva
+recibe un número, como `report (1).pdf`.
+
+Para que te pregunten dónde se guarda cada archivo, activa **Ask where to save each file** en **Settings → Web Browser →
+Downloads**. Viene desactivada por defecto. Los diálogos de la página, como `alert` y `confirm`, y el selector de
+archivos, siguen abriéndose como ventanas normales del sistema.
+
+### Las ventanas emergentes se abren junto al Node
+
+Una página que abre una ventana de inicio de sesión o de pago recibe un popup anclado al Node, no una pestaña nueva, así
+que la página mantiene su vínculo con la ventana que abrió. Los enlaces comunes que abren una página nueva siguen
+convirtiéndose en pestañas. El popup queda por encima de la ventana de Kavor, pero no por encima de otras aplicaciones.
+Se cierra cuando el sitio lo cierra, cuando haces clic en **Close**, o cuando su pestaña o su Node se cierran; Esc no lo
+cierra.
+
+El área de dirección del Node muestra **Popup open** con un botón **Show** que trae el popup al frente, y la pestaña
+muestra una marca de popup. Una pestaña con un popup abierto no hiberna. Una solicitud de permiso desde el popup te
+pregunta en el propio popup, como cualquier otra solicitud.
+
 ## Límites y cuidado
 
 ### Controla el ciclo de vida y el audio

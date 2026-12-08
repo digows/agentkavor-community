@@ -140,6 +140,29 @@ O agente e o humano compartilham a mesma página viva. Isso tem consequências b
 
 O WebBrowser também não é um serviço de browser remoto nem uma permissão geral para operar o filesystem da máquina.
 
+### Downloads ficam no Web Browser
+
+Um arquivo que uma página baixa é salvo na sua pasta Downloads, sem uma janela para escolher o local. O download
+aparece numa barra na parte de baixo do Node, com o nome do arquivo e o progresso: **Cancel** enquanto ele roda, e
+**Open** e **Show in folder** quando termina. Um download iniciado por um agente usa a mesma barra. Se o arquivo for um
+app ou um script, o Kavor pergunta antes de abri-lo. Um arquivo nunca sobrescreve outro existente; a cópia nova recebe
+um número, como `report (1).pdf`.
+
+Para ser perguntado onde cada arquivo deve ser salvo, ative **Ask where to save each file** em **Settings → Web
+Browser → Downloads**. A opção vem desativada. Diálogos da página, como `alert` e `confirm`, e o seletor de arquivos
+continuam abrindo como janelas comuns do sistema.
+
+### Janelas pop-up abrem ao lado do Node
+
+Uma página que abre uma janela de login ou de pagamento recebe uma janela pop-up ancorada ao Node, e não uma nova aba,
+assim a página mantém a ligação com a janela que abriu. Links comuns que abrem uma página nova continuam virando abas.
+O pop-up fica acima da janela do Kavor, mas não acima de outros aplicativos. Ele fecha quando o site o fecha, quando
+você clica em **Close**, ou quando a aba ou o Node fecha; Esc não o fecha.
+
+A área de endereço do Node mostra **Popup open** com um botão **Show**, que traz o pop-up para a frente, e a aba
+mostra uma marca de pop-up. Uma aba com pop-up aberto não hiberna. Um pedido de permissão feito pelo pop-up pergunta
+a você ali mesmo, como qualquer outro pedido.
+
 ## Limites e cuidados
 
 ### Controle o ciclo de vida e o áudio

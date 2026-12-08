@@ -137,6 +137,28 @@ The agent and the human share the same live page. This has useful consequences:
 
 WebBrowser is not a remote browser service or a general permission to operate the machine's filesystem.
 
+### Downloads stay in the Web Browser
+
+A file that a page downloads is saved to your Downloads folder without a save dialog. The download appears in a bar
+at the bottom of the Node, with the file name and its progress: **Cancel** while it runs, and **Open** and **Show in
+folder** when it finishes. A download started by an agent uses the same bar. If the file is an app or script, Kavor
+asks before it opens. A file never overwrites an existing one; the new copy gets a number, such as `report (1).pdf`.
+
+To be asked where each file is saved, turn on **Ask where to save each file** in **Settings → Web Browser →
+Downloads**. It is off by default. Page dialogs such as `alert` and `confirm`, and the file picker, still open as
+ordinary system windows.
+
+### Popup windows open beside the Node
+
+A page that opens a sign-in or payment window gets a popup window anchored to the Node, not a new tab, so the page
+keeps its link to the window it opened. Ordinary links that open a new page still become tabs. The popup stays above
+the Kavor window but not above other apps. It closes when the site closes it, when you click **Close**, or when its
+tab or Node closes; Esc does not close it.
+
+The Node's address area shows **Popup open** with a **Show** button that brings the popup to the front, and the
+tab shows a popup marker. A tab with an open popup does not hibernate. A permission request from the popup asks you in
+the popup itself, like any other request.
+
 ## Limits and care
 
 ### Control lifecycle and audio
