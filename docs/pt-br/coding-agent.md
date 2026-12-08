@@ -88,6 +88,63 @@ Se a inicialização falhar, leia o erro antes de repetir. Corrija o diretório 
 ou outro requisito indicado e use **Retry**. Uma tentativa nova não deve ser confundida com a sessão anterior nem
 com a confirmação de que a tarefa foi executada.
 
+## Hiberne CodingAgents ociosos
+
+A hibernação libera a memória de um CodingAgent que ninguém está usando e o traz de volta, na mesma sessão, quando ele
+é necessário. Hibernar é o mesmo Shutdown de sempre, e acordar é o mesmo Start: a sessão retomada e a escolha da conta
+seguem as regras normais de inicialização.
+
+A hibernação vem desligada. Para ligá-la em todos os Workspaces:
+
+1. Abra **Settings → Agents**.
+2. Ligue **Hibernate idle CodingAgents**.
+3. Em **After idle for**, escolha 1 h, 2 h, 4 h, 8 h ou 24 h. Ao ligar, 2 h já vem selecionado.
+
+Cada CodingAgent pode ter a própria regra. Na aba **Session** das configurações do CodingAgent, o campo
+**Hibernate when idle** oferece **Use Kavor setting**, que é o padrão e mostra o valor atual, **Never** ou um dos
+tempos da lista. Essa escolha vale mesmo com a configuração do Kavor desligada e entra em vigor na hora.
+
+### O que conta como ocioso
+
+Um CodingAgent está ocioso quando, durante todo o tempo escolhido, não houve turno, entrada sua no terminal, mensagem
+entregue nem evento de hook do provider. Abrir ou focar o CodingAgent recomeça a contagem.
+
+Ele nunca hiberna enquanto:
+
+- está trabalhando ou tem trabalho em segundo plano;
+- tem uma pergunta ou aprovação pendente;
+- tem uma mensagem retida ou na fila para ele;
+- está no meio de uma troca de provider ou de conta.
+
+Quando isso termina, a contagem precisa chegar de novo ao tempo inteiro.
+
+### Como ele aparece hibernado
+
+O status mostra **Hibernated** com um anel vazado. A última tela fica esmaecida, com **Hibernated** e
+**Click or type to wake** no centro. Essa tela só aparece enquanto o Kavor continua aberto: depois de reiniciar o
+Kavor, a área mostra apenas o selo **Hibernated**. No quadro de status, um CodingAgent hibernado conta como Idle.
+
+Um CodingAgent hibernado continua hibernado quando o Kavor reinicia; o Kavor não o inicia ao abrir.
+
+### O que o acorda
+
+- clicar nele, focá-lo ou digitar na área do terminal. O que você digita enquanto ele acorda é guardado e enviado
+  assim que a sessão fica pronta;
+- uma mensagem de outro CodingAgent;
+- uma mensagem de Chat que chega por um Channel;
+- um Trigger ou outra operação do Kavor que precise dele em execução.
+
+Enquanto acorda, o status mostra **Waking…**. Uma mensagem para um CodingAgent hibernado inicia o destinatário, espera
+que ele fique pronto e é entregue uma vez, com o mesmo modo de entrega e os mesmos Guardrails de um destinatário em
+execução. Uma mensagem retida não o acorda; ele acorda quando você a aprova.
+
+Um CodingAgent que você desligou com **Shutdown** não é acordado por mensagens nem por Triggers. Para Chat, ele
+continua respondendo que é preciso usar `/start`.
+
+Se a inicialização falhar, o CodingAgent mostra o erro real, como em qualquer falha de inicialização, e continua
+parado. A mensagem que tentou acordá-lo falha com esse erro, visível para quem enviou, e as seguintes ficam na fila
+até que algo o inicie.
+
 ## Inicie sem prompts de confiança
 
 **Skip trust prompts** evita que a inicialização interativa gerenciada pelo Kavor pare para perguntar se você confia
@@ -237,6 +294,41 @@ Veja [como receber avisos sem iniciar outro pedido no WhatsApp](./agent-kavor.md
 
 O mesmo guia explica o preparo automático de áudio recebido, a preservação do original e os limites reais de imagens
 e vídeos. Esses recursos não tornam todos os providers leitores universais de mídia nem contornam aprovações do desktop.
+
+### Avisos de atenção nos seus Channels
+
+Quando um CodingAgent para em uma pergunta ou em uma aprovação, o Kavor envia um aviso para uma conversa de Channel. O
+aviso vai para a conversa cujo pedido iniciou esse trabalho. Outros trabalhos notificam o grupo do Workspace ou, quando
+o Workspace não tem grupo, a sua conversa pessoal. O aviso nomeia o Workspace e o CodingAgent.
+
+Quando o provider permite, você responde ao aviso ali mesmo, com botões ou uma lista no WhatsApp, e o CodingAgent
+continua na mesma sessão. O aviso termina então indicando de onde veio a resposta: **Answered here**, **Answered in
+Kavor** ou **Answered on** no outro Channel. Se o pedido deixou de existir antes que alguém respondesse, o aviso termina
+com **No longer waiting**. Um aviso respondido ou fechado em outro lugar não pode mais ser respondido pelo Channel.
+
+Na versão 3.0.2, você pode responder a esses pedidos por um Channel:
+
+- **Claude Code** 2.1.337 ou posterior: aprovações e perguntas. O diálogo do terminal continua visível, e vale a
+  primeira resposta, seja ela dada pelo Channel ou pelo terminal.
+
+- **OpenCode**: perguntas e aprovações.
+
+- **Grok** 1.0.104 no macOS e no Linux: perguntas, aprovações e planos. Um plano é aprovado ou mantido em planejamento,
+  com feedback opcional.
+
+- **Codex**: perguntas assíncronas de gpt-6.2-sol e gpt-6.2-astra no codex-cli 0.172.0 para macOS em Apple silicon.
+
+
+Qualquer outra pergunta ou aprovação envia um aviso que você responde no Kavor. Limites por provider:
+
+- **Claude Code** abaixo de 2.1.337 é respondido no Kavor. A elicitação MCP é sempre respondida no terminal.
+
+- **Codex**: aprovações são respondidas no terminal, e o aviso mostra o pedido somente leitura.
+
+- **Grok** sob um perfil de sandbox, no Windows ou em outra versão é respondido no Kavor.
+
+- **Antigravity** é respondido no Kavor.
+
 
 ## O que ele ganha no grafo
 

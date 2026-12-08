@@ -154,6 +154,46 @@ aberto ou desligado são preservadas; trocar de Workspace ou remontar a interfac
 Uma página ativa pode continuar disponível ao agente fora do Canvas visível. Isso não exige manter todas as páginas
 e processos abertos: use Shutdown quando quiser encerrar aquela sessão, em vez de presumir que sair da tela a encerra.
 
+### Site permissions
+
+Quando uma página pede uma permissão, como câmera, microfone, localização, notificações ou um dispositivo, o Kavor
+mostra um aviso no Web Browser. Nenhuma permissão é concedida sem você. A única exceção é uma página escrever texto
+sanitizado na área de transferência. Todos os outros pedidos perguntam, incluindo câmera, microfone e dispositivos como
+USB, HID e portas seriais. Só você pode responder: um CodingAgent não pode responder a um aviso de permissão, mesmo
+quando opera a página.
+
+O Kavor guarda sua resposta para cada site, seja ela permitida ou negada, para que o site não seja perguntado de novo.
+Um site é uma origem: esquema, host e porta. `localhost:3000` e `localhost:5173` são dois sites diferentes. Quando uma
+página incorpora um frame de outro site, o aviso indica os dois sites, e a resposta é guardada para esse par.
+
+Para revisar ou revogar respostas guardadas, abra **Settings → Web Browser** e encontre **Site permissions**. Depois de
+remover uma resposta, recarregue a página para ser perguntado novamente. Limpar cookies e dados de sites em **Browser
+data** não remove as permissões guardadas; elas são removidas apenas em **Site permissions**.
+
+Um pedido que termina sem a sua resposta não é guardado. Por exemplo, um pedido ainda pendente quando a aba hiberna é
+negado, e o site pode perguntar de novo depois. Compartilhamento de tela não está disponível nesta versão, então uma
+página não pode compartilhar sua tela no Web Browser.
+
+
+### Páginas em segundo plano podem hibernar
+
+A hibernação de páginas vem desligada. Para ligá-la, abra **Settings → Web Browser**, ligue
+**Hibernate background pages** e escolha o tempo: 1 h, 2 h, 4 h, 8 h ou 24 h. Ao ligar, 2 h já vem selecionado. A
+configuração vale para todos os WebBrowsers; não há uma regra por Node.
+
+Uma aba hiberna quando, durante todo o tempo escolhido, não foi a aba visível de um WebBrowser na tela e nenhum
+agente a operou. Uma aba que toca áudio, tem um download em andamento ou um diálogo aberto nunca hiberna.
+
+- **O que fica:** o endereço, o título e o ícone da aba, e os cookies e dados de sites do perfil.
+- **O que se perde:** o estado da página, como um formulário preenchido ou uma conexão ativa, e as regras de rede
+  que um agente instalou nela. O histórico de voltar e avançar não é garantido. Um pedido de permissão ainda sem
+  resposta é negado, e essa negação não fica lembrada.
+
+A aba recarrega o endereço quando fica visível ou quando um agente a opera. Na tela, ela mostra o endereço e
+**Reloading…** até a página aparecer; enquanto a recarga não pode começar, por exemplo com a janela escondida, mostra
+**Reloads when you open it**. Uma operação de agente espera a página carregar e então roda. Se o agente precisava de
+regras de rede, ele as instala de novo.
+
 ### Primeiro observe, depois aja
 
 Antes de controlar uma página, o agente deve consultar o estado atual. Refs obtidas em um snapshot são temporárias e

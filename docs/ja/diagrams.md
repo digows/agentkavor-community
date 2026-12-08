@@ -42,8 +42,8 @@ canonicalUrl: https://agentkavor.com/ja/docs/diagrams
 
 ### 新しい図の保存先を選ぶ
 
-**Workspace Settings → Documentation roots**を開きます。SpecificationsとDiagramsはこれらのルートを共有し、
-Diagrams専用のルート一覧はありません。
+**Settings → Details & roots**を開き、**Documentation roots**を使います。SpecificationsとDiagramsは
+これらのルートを共有し、Diagrams専用のルート一覧はありません。
 
 **Diagrams folder**は、**最初のDocumentation root**からの相対パスです。既定は`diagrams`なので、ルートが`docs`なら
 `docs/diagrams/`になります。`architecture/diagrams`のような入れ子のフォルダーを指定し、保存前に計算された保存先を確認できます。

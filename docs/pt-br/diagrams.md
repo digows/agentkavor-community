@@ -44,8 +44,8 @@ nesta lista de criação.
 
 ### Escolha a pasta de novos diagramas
 
-Abra **Workspace Settings → Documentation roots**. Specifications e Diagrams compartilham essas raízes; não existe
-uma lista separada de raízes para Diagramas.
+Abra **Settings → Details & roots** e use **Documentation roots**. Specifications e Diagrams compartilham essas
+raízes; não existe uma lista separada de raízes para Diagramas.
 
 O campo **Diagrams folder** é relativo à **primeira Documentation root**. O padrão é `diagrams`: com a raiz `docs`,
 o resultado é `docs/diagrams/`. Você pode informar uma pasta aninhada, como `architecture/diagrams`, e conferir o

@@ -26,6 +26,20 @@ ouverte par vous.
 Le processus reste un processus shell. Kavor ne transforme pas le texte affiché en succès, chaque commande en tâche
 persistée, et ne suppose pas qu'un outil est terminé parce qu'il a imprimé un message optimiste.
 
+### Terminals plus légers
+
+Un Terminal ou un CodingAgent hors de la zone visible de la fenêtre et sans le focus cesse de dessiner la nouvelle sortie
+jusqu'à son retour à l'écran. Il rejoue alors ce qu'il a manqué, dans l'ordre. Son processus n'est jamais ralenti, et la
+saisie dans un Node qui a le focus n'est jamais affectée.
+
+Le profil de performance **Reduced**, et **Auto** lorsque le rendu est limité, conserve aussi 2 000 lignes d'historique
+dans les nouveaux Terminals que vous créez, et n'affiche pas les images dans les terminaux. Le profil se règle dans
+**Settings → Appearance & performance**.
+
+Une longue rafale de sortie pendant qu'un Terminal est hors écran a une limite. Au-delà d'environ 1 000 000 de
+caractères, le Terminal recharge depuis la copie de Kavor lorsqu'il revient à l'écran. Il se place en bas, et toute
+sélection est effacée.
+
 ## Ce qu'il peut faire seul
 
 Sans Connections, le Terminal conserve déjà un shell dans le Workspace et évite de rompre le flux pour changer de

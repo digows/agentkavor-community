@@ -93,8 +93,8 @@ Un Workspace peut conserver sa documentation dans plusieurs dossiers. Les **Docu
 partagées pour la découverte des Specifications et des Diagrams. C'est utile lorsqu'un projet sépare les décisions
 par produit, ingénierie, opérations ou modules.
 
-Ouvrez Workspace Settings et utilisez **Documentation roots** pour ajouter, retirer ou réordonner les dossiers. Les
-roots sont :
+Ouvrez **Settings → Details & roots** et utilisez **Documentation roots** pour ajouter, retirer ou réordonner les
+dossiers. Les roots sont :
 
 - relatives au répertoire du Workspace ;
 - ordonnées ;
@@ -130,7 +130,7 @@ Le formulaire utilise la première root configurée, sans champ de dossier suppl
 du Workspace, la destination est `docs/`. Glisser l'élément de la barre d'outils sur le Canvas conserve la position
 choisie jusqu'à confirmation de la création.
 
-La même section dépliable de Settings contient **Diagrams folder**, un dossier relatif à la première root. Il définit
+La même page de Settings contient **Diagrams folder**, un dossier relatif à la première root. Il définit
 l'emplacement des nouveaux Diagrams sans changer celui des Specifications. La valeur par défaut `diagrams` donne
 `docs/diagrams/` avec la racine `docs` ; `architecture/diagrams` est un exemple de sous-dossier valide. La destination
 calculée apparaît dans les paramètres. Changer le dossier ne déplace pas les sources existantes. Consultez

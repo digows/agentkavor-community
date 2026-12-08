@@ -36,7 +36,7 @@ canonicalUrl: https://agentkavor.com/zh/docs/diagrams
 
 ### 选择新图表的文件夹
 
-打开 **Workspace Settings → Documentation roots**。Specifications 和 Diagrams 共享这些根目录；不存在单独的 Diagram 根目录列表。
+打开 **Settings → Details & roots**，使用 **Documentation roots**。Specifications 和 Diagrams 共享这些根目录；不存在单独的 Diagram 根目录列表。
 
 **Diagrams folder** 相对于**第一项 Documentation root**。默认值为 `diagrams`：根目录为 `docs` 时，结果是 `docs/diagrams/`。也可输入 `architecture/diagrams` 之类的嵌套文件夹，并在保存前检查计算出的目标位置。使用 `.` 可直接在第一项根目录中创建，不使用子文件夹。
 

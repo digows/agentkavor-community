@@ -144,6 +144,46 @@ Al cambiar de Workspace en la misma ventana, Kavor conserva la página presentad
 operándola mientras otro Workspace está visible. Cerrar la pestaña, eliminar el Node o terminar la sesión acaba esa
 continuidad.
 
+### Permisos de sitio
+
+Cuando una página pide un permiso, como la cámara, el micrófono, tu ubicación, las notificaciones o un dispositivo,
+Kavor muestra un aviso en el Web Browser. Ningún permiso se concede sin ti. La única excepción es que una página escriba
+texto sanitizado en el portapapeles. Cualquier otra solicitud pregunta, incluidos la cámara, el micrófono y dispositivos
+como USB, HID y puertos serie. Solo tú puedes responder: un CodingAgent no puede responder a un aviso de permiso, ni
+siquiera mientras opera la página.
+
+Kavor recuerda tu respuesta para cada sitio, tanto si la permitiste como si la denegaste, de modo que el sitio no vuelve
+a preguntar. Un sitio es un origen: su esquema, host y puerto. `localhost:3000` y `localhost:5173` son dos sitios
+distintos. Cuando una página incrusta un frame de otro sitio, el aviso nombra ambos sitios, y la respuesta se recuerda
+para ese par.
+
+Para revisar o revocar respuestas recordadas, abre **Settings → Web Browser** y busca **Site permissions**. Después de
+quitar una respuesta, recarga la página para que te pregunte de nuevo. Borrar las cookies y los datos de sitios en
+**Browser data** no elimina los permisos recordados; solo se eliminan en **Site permissions**.
+
+Una solicitud que termina sin tu respuesta no se recuerda. Por ejemplo, una solicitud que sigue esperando cuando su
+pestaña hiberna se deniega, y el sitio puede volver a preguntar más adelante. Compartir pantalla no está disponible en
+esta versión, así que una página no puede compartir tu pantalla en el Web Browser.
+
+### Las páginas en segundo plano pueden hibernar
+
+La hibernación de páginas viene desactivada. Para activarla, abre **Settings → Web Browser**, activa
+**Hibernate background pages** y elige el tiempo: 1 h, 2 h, 4 h, 8 h o 24 h. Al activarla, 2 h ya viene seleccionado.
+La configuración se aplica a todos los WebBrowsers; no hay una regla por Node.
+
+Una pestaña hiberna cuando, durante todo el tiempo elegido, no fue la pestaña visible de un WebBrowser en pantalla y
+ningún agente la operó. Una pestaña que reproduce audio, tiene una descarga en curso o un diálogo abierto nunca hiberna.
+
+- **Lo que queda:** la dirección, el título y el icono de la pestaña, y las cookies y los datos de sitios del perfil.
+- **Lo que se pierde:** el estado de la página, como un formulario rellenado o una conexión activa, y las reglas de
+  red que un agente instaló en ella. El historial de atrás y adelante no está garantizado. Una solicitud de permiso aún
+  sin respuesta se deniega, y esa denegación no queda recordada.
+
+La pestaña recarga la dirección cuando se vuelve visible o cuando un agente la opera. En pantalla, muestra la dirección
+y **Reloading…** hasta que aparece la página; mientras la recarga no puede empezar, por ejemplo con la ventana oculta,
+muestra **Reloads when you open it**. Una operación de agente espera a que la página cargue y luego se ejecuta. Si el
+agente necesitaba reglas de red, las instala de nuevo.
+
 ## Connection y Guardrail
 
 El par directo CodingAgent + WebBrowser coloca el browser en el componente alcanzable del agente. El grafo puede incluir

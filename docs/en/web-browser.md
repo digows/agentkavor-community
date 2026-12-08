@@ -147,6 +147,44 @@ In Node settings, **Shutdown** closes running pages; **Start** opens the Browser
 
 An active page can remain available to the agent beyond the visible Canvas. This does not require keeping every page and process running: use Shutdown to end that session rather than assuming leaving the screen ends it.
 
+### Site permissions
+
+When a page asks for a permission, such as the camera, the microphone, your location, notifications, or a device, Kavor
+shows a prompt in the Web Browser. No permission is granted without you. The only exception is a page writing sanitized
+text to the clipboard. Every other request asks, including camera, microphone, and devices such as USB, HID, and serial
+ports. Only you can answer: a CodingAgent cannot answer a permission prompt, even while it operates the page.
+
+Kavor remembers your answer for each site, whether you allowed or denied it, so the site is not asked again. A site is
+an origin: its scheme, host, and port. `localhost:3000` and `localhost:5173` are two different sites. When a page embeds
+a frame from another site, the prompt names both sites, and the answer is remembered for that pair.
+
+To review or revoke remembered answers, open **Settings → Web Browser** and find **Site permissions**. After you remove
+an answer, reload the page to be asked again. Clearing cookies and site data in **Browser data** does not remove
+remembered permissions; they are removed only in **Site permissions**.
+
+A request that ends without your answer is not remembered. For example, a request still waiting when its tab hibernates
+is denied, and the site can ask again later. Screen sharing is not available in this version, so a page cannot share
+your screen in the Web Browser.
+
+### Background pages can hibernate
+
+Page hibernation is off by default. To turn it on, open **Settings → Web Browser**, turn on
+**Hibernate background pages**, and choose the time: 1 h, 2 h, 4 h, 8 h, or 24 h. When you turn it on, 2 h is already
+selected. The setting applies to every WebBrowser; there is no per-Node rule.
+
+A tab hibernates when, for the whole chosen time, it has not been the visible tab of a WebBrowser on screen and no
+agent has operated it. A tab that is playing audio, has a download in progress, or has an open dialog never hibernates.
+
+- **What is kept:** the tab's address, title, and icon, and the profile's cookies and site data.
+- **What is lost:** the page state, such as a filled-in form or an active connection, and the network rules an agent
+  installed on it. Back and forward history is not guaranteed. A permission request still awaiting an answer is
+  denied, and that denial is not remembered.
+
+The tab reloads its address when it becomes visible or when an agent operates it. On screen, it shows the address and
+**Reloading…** until the page appears; while the reload cannot start, for example when the window is hidden, it shows
+**Reloads when you open it**. An agent operation waits for the page to load and then runs. If the agent needed
+network rules, it installs them again.
+
 ### Observe first, then act
 
 Before controlling a page, the agent should read its current state. Snapshot references are temporary and can expire

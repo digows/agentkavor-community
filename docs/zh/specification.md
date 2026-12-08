@@ -88,7 +88,7 @@ Reviewer 对照结果与标准。
 一个 Workspace 可以把文档放在多个文件夹中。**Documentation roots** 是发现 Specifications 和 Diagrams 共用的根目录。
 当项目按产品、工程、运维或模块拆分决策时，这很有用。
 
-打开 Workspace Settings，使用 **Documentation roots** 添加、移除或重排文件夹。Roots 必须：
+打开 **Settings → Details & roots**，使用 **Documentation roots** 添加、移除或重排文件夹。Roots 必须：
 
 - 相对于 Workspace 目录；
 - 有顺序；
@@ -118,7 +118,7 @@ operations/   维护与运维变更
 通过界面创建时，工具栏的 **Spec** 操作会在 Specs 面板打开内联创建表单。表单使用第一项已配置 root，没有额外的文件夹字段；
 采用 Workspace 默认值时，目标为 `docs/`。将工具栏项目拖到 Canvas，会在确认创建前保留所选位置。
 
-Settings 的同一展开区域还包含 **Diagrams folder**，它是相对于第一项 root 的文件夹，只定义新 Diagram 的创建位置，不改变 Specification 的目标。
+Settings 的同一页面还包含 **Diagrams folder**，它是相对于第一项 root 的文件夹，只定义新 Diagram 的创建位置，不改变 Specification 的目标。
 默认值 `diagrams` 配合根目录 `docs`，结果为 `docs/diagrams/`；`architecture/diagrams` 是有效子文件夹示例。设置会显示计算出的目标位置。
 修改文件夹不会移动已有来源。有关创建、发现和示例，请参见 [Diagram 指南](./diagrams.md)。
 

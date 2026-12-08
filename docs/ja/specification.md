@@ -90,7 +90,8 @@ Status は意図的に advisory です。Kavor は Markdown の checkboxes を�
 一つのWorkspaceは複数のフォルダーに文書を保持できます。**Documentation roots**は、SpecificationsとDiagramsの検出で共有するルートです。
 製品、エンジニアリング、運用、モジュールごとに判断を分けるプロジェクトに役立ちます。
 
-Workspace Settingsの**Documentation roots**でフォルダーを追加、削除、並べ替えます。ルートには次の条件があります。
+**Settings → Details & roots**を開き、**Documentation roots**でフォルダーを追加、削除、並べ替えます。
+ルートには次の条件があります。
 
 - Workspace ディレクトリからの相対パス
 - 順序付き
@@ -123,7 +124,7 @@ operations/   保守と運用変更
 独立したフォルダー欄はなく、設定された最初のルートを使います。Workspaceの既定設定なら、保存先は`docs/`です。
 ツールバーの項目をCanvasへドラッグすると、作成を確定するまで選んだ位置を保持します。
 
-Settingsの同じ展開領域には、最初のルートからの相対フォルダーを指定する**Diagrams folder**もあります。
+Settingsの同じページには、最初のルートからの相対フォルダーを指定する**Diagrams folder**もあります。
 新しいDiagramsの作成先を定めるもので、Specificationsの保存先は変えません。既定の`diagrams`は、ルートが`docs`なら`docs/diagrams/`になります。
 `architecture/diagrams`も有効なサブフォルダーの例です。計算された保存先は設定に表示されます。
 フォルダーを変更しても既存のソースは移動しません。作成、検出、例は[Diagramガイド](./diagrams.md)を参照してください。
