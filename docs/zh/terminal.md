@@ -24,7 +24,7 @@ Terminal 是 Canvas 上的真实 shell。你仍然输入命令、跟踪 logs、�
 进程仍是 shell 进程。Kavor 不会把显示的文字等同于成功，不会把每条命令变成持久任务，也不会因为工具打印
 乐观消息就假定它已经完成。
 
-### Lighter Terminals
+### 更轻量的 Terminal
 
 位于可见窗口区域之外且未获得焦点的 Terminal 或 CodingAgent 会停止绘制新输出，直到它重新进入视野。随后它会按顺序重放错过的内容。其进程从不会因此变慢，对获得焦点的 Node 的输入也从不受影响。
 
