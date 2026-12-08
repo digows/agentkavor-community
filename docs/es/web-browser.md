@@ -144,6 +144,27 @@ Al cambiar de Workspace en la misma ventana, Kavor conserva la página presentad
 operándola mientras otro Workspace está visible. Cerrar la pestaña, eliminar el Node o terminar la sesión acaba esa
 continuidad.
 
+### Permisos de sitio
+
+Cuando una página pide un permiso, como la cámara, el micrófono, tu ubicación, las notificaciones o un dispositivo,
+Kavor muestra un aviso en el Web Browser. Ningún permiso se concede sin ti. La única excepción es que una página escriba
+texto sanitizado en el portapapeles. Cualquier otra solicitud pregunta, incluidos la cámara, el micrófono y dispositivos
+como USB, HID y puertos serie. Solo tú puedes responder: un CodingAgent no puede responder a un aviso de permiso, ni
+siquiera mientras opera la página.
+
+Kavor recuerda tu respuesta para cada sitio, tanto si la permitiste como si la denegaste, de modo que el sitio no vuelve
+a preguntar. Un sitio es un origen: su esquema, host y puerto. `localhost:3000` y `localhost:5173` son dos sitios
+distintos. Cuando una página incrusta un frame de otro sitio, el aviso nombra ambos sitios, y la respuesta se recuerda
+para ese par.
+
+Para revisar o revocar respuestas recordadas, abre **Settings → Web Browser** y busca **Site permissions**. Después de
+quitar una respuesta, recarga la página para que te pregunte de nuevo. Borrar las cookies y los datos de sitios en
+**Browser data** no elimina los permisos recordados; solo se eliminan en **Site permissions**.
+
+Una solicitud que termina sin tu respuesta no se recuerda. Por ejemplo, una solicitud que sigue esperando cuando su
+pestaña hiberna se deniega, y el sitio puede volver a preguntar más adelante. Compartir pantalla no está disponible en
+esta versión, así que una página no puede compartir tu pantalla en el Web Browser.
+
 ### Las páginas en segundo plano pueden hibernar
 
 La hibernación de páginas viene desactivada. Para activarla, abre **Settings → Web Browser**, activa

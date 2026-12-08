@@ -295,6 +295,41 @@ Veja [como receber avisos sem iniciar outro pedido no WhatsApp](./agent-kavor.md
 O mesmo guia explica o preparo automático de áudio recebido, a preservação do original e os limites reais de imagens
 e vídeos. Esses recursos não tornam todos os providers leitores universais de mídia nem contornam aprovações do desktop.
 
+### Avisos de atenção nos seus Channels
+
+Quando um CodingAgent para em uma pergunta ou em uma aprovação, o Kavor envia um aviso para uma conversa de Channel. O
+aviso vai para a conversa cujo pedido iniciou esse trabalho. Outros trabalhos notificam o grupo do Workspace ou, quando
+o Workspace não tem grupo, a sua conversa pessoal. O aviso nomeia o Workspace e o CodingAgent.
+
+Quando o provider permite, você responde ao aviso ali mesmo, com botões ou uma lista no WhatsApp, e o CodingAgent
+continua na mesma sessão. O aviso termina então indicando de onde veio a resposta: **Answered here**, **Answered in
+Kavor** ou **Answered on** no outro Channel. Se o pedido deixou de existir antes que alguém respondesse, o aviso termina
+com **No longer waiting**. Um aviso respondido ou fechado em outro lugar não pode mais ser respondido pelo Channel.
+
+Na versão 3.0.2, você pode responder a esses pedidos por um Channel:
+
+- **Claude Code** 2.1.337 ou posterior: aprovações e perguntas. O diálogo do terminal continua visível, e vale a
+  primeira resposta, seja ela dada pelo Channel ou pelo terminal.
+
+- **OpenCode**: perguntas e aprovações.
+
+- **Grok** 1.0.104 no macOS e no Linux: perguntas, aprovações e planos. Um plano é aprovado ou mantido em planejamento,
+  com feedback opcional.
+
+- **Codex**: perguntas assíncronas de gpt-6.2-sol e gpt-6.2-astra no codex-cli 0.172.0 para macOS em Apple silicon.
+
+
+Qualquer outra pergunta ou aprovação envia um aviso que você responde no Kavor. Limites por provider:
+
+- **Claude Code** abaixo de 2.1.337 é respondido no Kavor. A elicitação MCP é sempre respondida no terminal.
+
+- **Codex**: aprovações são respondidas no terminal, e o aviso mostra o pedido somente leitura.
+
+- **Grok** sob um perfil de sandbox, no Windows ou em outra versão é respondido no Kavor.
+
+- **Antigravity** é respondido no Kavor.
+
+
 ## O que ele ganha no grafo
 
 Um CodingAgent pode trabalhar com qualquer Node alcançável por um caminho de Connections válidas em seu componente.

@@ -283,6 +283,37 @@ Le même guide explique la préparation automatique de l'audio reçu, la conserv
 des images et vidéos. Ces fonctions ne font pas de tous les providers des lecteurs universels et ne contournent pas
 les approbations du desktop.
 
+### Notifications d'attention dans vos Channels
+
+Lorsqu'un CodingAgent s'arrête sur une question ou une approbation, Kavor envoie une notification dans la conversation
+de Channel dont la demande a lancé ce travail. Les autres travaux notifient le groupe du Workspace, ou votre
+conversation personnelle lorsque le Workspace n'en a pas. La notification nomme le Workspace et le CodingAgent.
+
+Lorsque le fournisseur le permet, vous répondez à la notification directement là, avec des boutons ou une liste sur
+WhatsApp, et le CodingAgent continue dans la même session. La notification se termine ensuite par l'origine de la
+réponse : **Answered here**, **Answered in Kavor**, ou **Answered on** l'autre Channel. Si la demande disparaît avant
+que quiconque ait répondu, elle se termine par **No longer waiting**. Une notification répondue ou fermée ailleurs ne
+peut plus recevoir de réponse depuis le Channel.
+
+Dans la 3.0.2, vous pouvez répondre à ces demandes depuis un Channel :
+
+- **Claude Code** 2.1.337 ou ultérieure : approbations et questions. La boîte de dialogue du terminal reste visible, et
+  la première réponse, venue du Channel ou du terminal, l'emporte.
+- **OpenCode** : questions et approbations.
+- **Grok** 1.0.104 sur macOS et Linux : questions, approbations et plans. Un plan est approuvé ou maintenu en
+  planification, avec un retour facultatif.
+- **Codex** : questions asynchrones de gpt-6.2-sol et gpt-6.2-astra sur codex-cli 0.172.0 pour macOS sur Apple silicon.
+
+Chaque autre question ou approbation envoie tout de même une notification, à laquelle vous répondez dans Kavor. Limites
+du fournisseur :
+
+- **Claude Code** en dessous de 2.1.337 reçoit sa réponse dans Kavor. L'elicitation MCP reçoit toujours sa réponse dans
+  le terminal.
+- **Codex** : les approbations reçoivent leur réponse dans le terminal, et leur notification montre la demande en
+  lecture seule.
+- **Grok** sous un profil sandbox, sous Windows ou sur une autre version reçoit sa réponse dans Kavor.
+- **Antigravity** reçoit sa réponse dans Kavor.
+
 ## Ce qu'il gagne dans le graphe
 
 Un CodingAgent peut travailler avec tout Node accessible par un chemin de Connections valides dans son composant.

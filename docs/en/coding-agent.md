@@ -267,6 +267,33 @@ See [how to receive updates without starting another WhatsApp request](./agent-k
 The same guide explains automatic preparation of incoming audio, preservation of the original, and the real limits
 of images and videos. These features do not make every provider a universal media reader or bypass desktop approvals.
 
+### Attention notices in your Channels
+
+When a CodingAgent stops on a question or an approval, Kavor sends a notice to a Channel conversation. The notice goes
+to the conversation whose request started that work. Other work notifies the Workspace's group, or your personal
+conversation when the Workspace has none. The notice names the Workspace and the CodingAgent.
+
+Where the provider allows it, you answer the notice right there, with buttons or a list on WhatsApp, and the
+CodingAgent continues in the same session. The notice then ends with where the answer came from: **Answered here**,
+**Answered in Kavor**, or **Answered on** the other Channel. If the request went away before anyone answered, it ends
+with **No longer waiting**. A notice answered or closed elsewhere can no longer be answered from the Channel.
+
+In 3.0.2, you can answer these requests from a Channel:
+
+- **Claude Code** 2.1.337 or later: approvals and questions. The terminal dialog stays visible, and the first answer
+  wins, whether it arrives from the Channel or the terminal.
+- **OpenCode**: questions and approvals.
+- **Grok** 1.0.104 on macOS and Linux: questions, approvals, and plans. A plan is approved or kept in planning, with
+  optional feedback.
+- **Codex**: asynchronous questions from gpt-6.2-sol and gpt-6.2-astra on codex-cli 0.172.0 for macOS on Apple silicon.
+
+Every other question or approval sends a notice that you answer in Kavor. Provider limits:
+
+- **Claude Code** below 2.1.337 is answered in Kavor. MCP elicitation is always answered in the terminal.
+- **Codex** approvals are answered in the terminal, and their notice shows the request read-only.
+- **Grok** under a sandbox profile, on Windows, or on another version is answered in Kavor.
+- **Antigravity** is answered in Kavor.
+
 ## What it gains from the graph
 
 A CodingAgent can work with any Node reachable through valid Connections in its component. Not every resource needs

@@ -76,7 +76,7 @@ documents:
     publishedAt: 2026-12-06T00:00:00Z
     prerelease: false
     sourceUrl: https://github.com/digows/agentkavor-community/releases/tag/v3.0.2
-    sourceBodySha256: 3673d451526d656b20e1dd142f955dbbec5f003644039db0e2d406b760cf6458
+    sourceBodySha256: d72b56f702866e27c1d20cad0ee0d321e6e762b3ae8056f4760ef68bd2a08744
   - id: release-notes-3.0.1
     kind: release-note
     slug: release-notes/3.0.1

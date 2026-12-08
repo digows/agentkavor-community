@@ -43,9 +43,9 @@ Workspace のヘッダーにある **Settings** ボタンをクリックしま�
 | カテゴリ | グループ | 内容 |
 | --- | --- | --- |
 | **Details & roots** | Workspace | **Workspace details**（ヘッダーと Workspace セレクターに表示される名前、および Workspace のルートフォルダー）、**Documentation roots**、**Diagrams folder**。 |
-| **Appearance & performance** | Kavor | Kavor 全体でオプションの効果を制限する **Performance profile** と、Workspace ごとに保存される **Workspace effects**。 |
+| **Appearance & performance** | Kavor | Kavor 全体でオプションの効果を制限する **Performance profile** と、Workspace ごとに保存される **Workspace effects**。**Reduced**、および描画が制限されているときの **Auto** では、新しい Terminal の履歴を 2,000 行まで保持し、Terminal 内に画像を表示しません。 |
 | **Agents** | Kavor | アイドル状態の CodingAgents の休止。 |
-| **Web Browser** | Kavor | Web Browsers が共有するプロファイルの履歴、キャッシュ済みファイル、Cookie、サイトデータを消去する **Browser data** と、バックグラウンドのページの休止。 |
+| **Web Browser** | Kavor | Web Browsers が共有するプロファイルの履歴、キャッシュ済みファイル、Cookie、サイトデータを消去する **Browser data**、記憶された回答の一覧で、ここから確認と取り消しができる **Site permissions**、そしてバックグラウンドのページの休止。 |
 | **Storage & retention** | Kavor | データの種類ごとの保持上限と手動クリーンアップ。[Storage & retention](#storage-retention) を参照してください。 |
 | **Privacy** | Kavor | システム通知に表示する、agent の最後の応答のプレビューと、匿名の使用状況・パフォーマンス分析の送信。 |
 | **System** | Kavor | **Background operation**、**Software update**（**Include unstable releases** を含む）、ビルド情報。 |

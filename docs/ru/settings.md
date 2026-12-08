@@ -43,9 +43,9 @@ all Workspaces" на страницах группы Kavor.
 | Категория | Группа | Что входит |
 | --- | --- | --- |
 | **Details & roots** | Workspace | **Workspace details** (имя, которое показывается в заголовке и в переключателе Workspaces, и корневая папка Workspace), **Documentation roots** и **Diagrams folder**. |
-| **Appearance & performance** | Kavor | **Performance profile**, ограничивающий необязательные эффекты во всём Kavor, и **Workspace effects**, которые хранятся для каждого Workspace. |
+| **Appearance & performance** | Kavor | **Performance profile**, ограничивающий необязательные эффекты во всём Kavor, и **Workspace effects**, которые хранятся для каждого Workspace. Профили **Reduced** и **Auto**, когда отрисовка ограничена, также сохраняют 2 000 строк истории в новых Terminals и не показывают изображения внутри терминалов. |
 | **Agents** | Kavor | Гибернация простаивающих CodingAgents. |
-| **Web Browser** | Kavor | **Browser data** для очистки истории, кэшированных файлов, cookies и данных сайтов в общем профиле Web Browsers, а также гибернация фоновых страниц. |
+| **Web Browser** | Kavor | **Browser data** для очистки истории, кэшированных файлов, cookies и данных сайтов в общем профиле Web Browsers, **Site permissions** (список запомненных ответов, который просматривается и отзывается там), а также гибернация фоновых страниц. |
 | **Storage & retention** | Kavor | Лимиты хранения для каждого типа данных и ручная очистка. См. [Storage & retention](#storage-retention). |
 | **Privacy** | Kavor | Предпросмотр последнего ответа агента в системных уведомлениях и отправка анонимной аналитики использования и производительности. |
 | **System** | Kavor | **Background operation**, **Software update** (включая **Include unstable releases**) и сведения о сборке. |

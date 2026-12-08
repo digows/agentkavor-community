@@ -24,6 +24,14 @@ Terminal 是 Canvas 上的真实 shell。你仍然输入命令、跟踪 logs、�
 进程仍是 shell 进程。Kavor 不会把显示的文字等同于成功，不会把每条命令变成持久任务，也不会因为工具打印
 乐观消息就假定它已经完成。
 
+### Lighter Terminals
+
+位于可见窗口区域之外且未获得焦点的 Terminal 或 CodingAgent 会停止绘制新输出，直到它重新进入视野。随后它会按顺序重放错过的内容。其进程从不会因此变慢，对获得焦点的 Node 的输入也从不受影响。
+
+**Reduced** 性能配置，以及渲染受限时的 **Auto**，还会在你新建的 Terminal 中保留 2,000 行历史，并且不在 terminal 内显示图片。该配置在 **Settings → Appearance & performance** 中设置。
+
+Terminal 在屏幕外时若出现超长输出爆发，有一个上限。超过约 1,000,000 个字符后，Terminal 会在重新进入视野时从 Kavor 的副本重新加载，停在底部，并清除所有选择。
+
 ## 它单独能做什么
 
 即使没有 Connections，Terminal 仍能在 Workspace 内保持 shell，避免切换外部窗口打断工作流。你可以运行

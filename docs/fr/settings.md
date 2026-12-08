@@ -42,9 +42,9 @@ Workspace, même si la page s'applique à tout Kavor.
 | Catégorie | Groupe | Contenu |
 | --- | --- | --- |
 | **Details & roots** | Workspace | **Workspace details** (nom affiché dans l'en-tête et dans le sélecteur de Workspaces, et dossier racine du Workspace), **Documentation roots** et **Diagrams folder**. |
-| **Appearance & performance** | Kavor | Le **Performance profile**, qui limite les effets optionnels dans tout Kavor, et les **Workspace effects**, enregistrés par Workspace. |
+| **Appearance & performance** | Kavor | Le **Performance profile**, qui limite les effets optionnels dans tout Kavor, et les **Workspace effects**, enregistrés par Workspace. Le profil **Reduced**, et **Auto** lorsque le rendu est limité, conserve aussi 2 000 lignes d'historique dans les nouveaux Terminals et n'affiche pas les images dans les terminaux. |
 | **Agents** | Kavor | L'hibernation des CodingAgents inactifs. |
-| **Web Browser** | Kavor | **Browser data**, pour effacer l'historique, les fichiers en cache, les cookies et les données de sites du profil partagé des Web Browsers, et l'hibernation des pages en arrière-plan. |
+| **Web Browser** | Kavor | **Browser data**, pour effacer l'historique, les fichiers en cache, les cookies et les données de sites du profil partagé des Web Browsers, **Site permissions** (la liste des réponses mémorisées, à revoir et à révoquer là), et l'hibernation des pages en arrière-plan. |
 | **Storage & retention** | Kavor | Les limites de rétention de chaque type de données et le nettoyage manuel. Consultez [Storage & retention](#storage-retention). |
 | **Privacy** | Kavor | L'aperçu de la dernière réponse de l'agent dans les notifications système et l'envoi d'analyses anonymes d'utilisation et de performances. |
 | **System** | Kavor | **Background operation**, **Software update** (y compris **Include unstable releases**) et les informations du build. |

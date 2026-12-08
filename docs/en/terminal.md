@@ -25,6 +25,19 @@ when responsibilities differ: application, tests, database, logs, or a remote ma
 The process remains a shell process. Kavor does not turn displayed text into success, convert every command into a
 persisted task, or assume a tool finished merely because it printed an optimistic message.
 
+### Lighter Terminals
+
+A Terminal or CodingAgent outside the visible window area and not focused stops drawing new output until it comes back
+into view. It then replays what it missed, in order. Its process is never slowed, and typing into a focused Node is
+never affected.
+
+The **Reduced** performance profile, and **Auto** when rendering is limited, also keep 2,000 lines of history in new
+Terminals you create, and do not show images inside terminals. The profile is set in **Settings → Appearance &
+performance**.
+
+A long burst of output while a Terminal is off screen has a limit. Past about 1,000,000 characters, the Terminal
+reloads from Kavor's copy when it comes back into view. It lands at the bottom, and any selection is cleared.
+
 ## What it can do on its own
 
 Without Connections, the Terminal already keeps a shell inside the Workspace and avoids breaking flow to switch to

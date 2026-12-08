@@ -240,6 +240,26 @@ Fork 本身不会创建 Git 分支、准备依赖或隔离文件。默认情况�
 同一指南还说明收到音频后的自动准备、原件保留和图片、视频的实际限制。这些功能不会让所有 providers 都能读取任意媒体，
 也不会绕过 desktop 上的审批。
 
+### Channel 中的注意通知
+
+当 CodingAgent 因问题或审批而停下时，Kavor 会向 Channel 对话发送一条通知。通知发往启动该工作的请求所在的对话。其他工作则通知 Workspace 的群组；若 Workspace 没有群组，则通知你的个人对话。通知会注明 Workspace 和 CodingAgent。
+
+在提供商允许的情况下，你可以直接在通知处作答：在 WhatsApp 上通过按钮或列表回答，CodingAgent 会在同一会话中继续运行。通知随后会以答复来源结束：**Answered here**、**Answered in Kavor**，或来自另一个 Channel 的 **Answered on**。如果请求在有人作答前已经消失，通知会以 **No longer waiting** 结束。在其他地方作答或关闭的通知，无法再从 Channel 作答。
+
+在 3.0.2 中，以下请求可以从 Channel 作答：
+
+- **Claude Code 2.1.337 或更高版本**：审批和问题。终端对话框保持可见，先到的回答生效，无论来自 Channel 还是终端。
+- **OpenCode**：问题和审批。
+- **Grok 1.0.104**，在 macOS 和 Linux 上：问题、审批和计划。计划可以被批准，或保留在规划中，并可附带可选反馈。
+- **Codex**：来自 gpt-6.2-sol 和 gpt-6.2-astra 的异步问题，适用于 Apple 芯片 Mac 上的 codex-cli 0.172.0。
+
+其他所有问题或审批都会发送通知，由你在 Kavor 中作答。提供商限制如下：
+
+- 低于 2.1.337 的 **Claude Code** 在 Kavor 中作答。MCP elicitation 始终在终端中作答。
+- **Codex** 的审批在终端中作答，其通知以只读方式显示该请求。
+- 处于沙盒配置文件下、运行在 Windows 上或其他版本上的 **Grok** 在 Kavor 中作答。
+- **Antigravity** 在 Kavor 中作答。
+
 ## 它从图中获得什么
 
 CodingAgent 可以使用其组件中通过有效 Connections 可达的任何 Node。并非每个资源都必须直接连接到它。

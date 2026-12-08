@@ -147,6 +147,28 @@ Lors d'un changement de Workspace dans la même fenêtre, Kavor conserve la page
 à l'utiliser pendant qu'un autre Workspace est visible. Fermer l'onglet, supprimer le Node ou terminer la session met
 fin à cette continuité.
 
+### Autorisations de sites
+
+Lorsqu'une page demande une autorisation, comme la caméra, le microphone, votre position, les notifications ou un
+périphérique, Kavor affiche une demande dans le Web Browser. Aucune autorisation n'est accordée sans vous. La seule
+exception est une page qui écrit du texte nettoyé dans le presse-papiers. Chaque autre demande vous est posée, y compris
+pour la caméra, le microphone et les périphériques comme USB, HID et les ports série. Vous seul pouvez répondre : un
+CodingAgent ne peut pas répondre à une demande d'autorisation, même lorsqu'il manipule la page.
+
+Kavor mémorise votre réponse pour chaque site, qu'elle soit acceptée ou refusée, afin de ne pas reposer la question. Un
+site est une origine : son schéma, son hôte et son port. `localhost:3000` et `localhost:5173` sont deux sites
+différents. Lorsqu'une page intègre un cadre venant d'un autre site, la demande nomme les deux sites, et la réponse est
+mémorisée pour ce couple.
+
+Pour revoir ou révoquer les réponses mémorisées, ouvrez **Settings → Web Browser** et trouvez **Site permissions**.
+Après avoir retiré une réponse, rechargez la page pour être de nouveau interrogé. Effacer les cookies et les données de
+sites dans **Browser data** ne supprime pas les autorisations mémorisées ; elles ne sont supprimées que dans **Site
+permissions**.
+
+Une demande qui se termine sans votre réponse n'est pas mémorisée. Par exemple, une demande encore en attente lorsque son
+onglet hiberne est refusée, et le site peut la reposer plus tard. Le partage d'écran n'est pas disponible dans cette
+version : une page ne peut donc pas partager votre écran dans le Web Browser.
+
 ### Les pages en arrière-plan peuvent hiberner
 
 L'hibernation des pages est désactivée par défaut. Pour l'activer, ouvrez **Settings → Web Browser**, activez

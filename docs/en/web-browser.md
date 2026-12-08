@@ -147,6 +147,25 @@ In Node settings, **Shutdown** closes running pages; **Start** opens the Browser
 
 An active page can remain available to the agent beyond the visible Canvas. This does not require keeping every page and process running: use Shutdown to end that session rather than assuming leaving the screen ends it.
 
+### Site permissions
+
+When a page asks for a permission, such as the camera, the microphone, your location, notifications, or a device, Kavor
+shows a prompt in the Web Browser. No permission is granted without you. The only exception is a page writing sanitized
+text to the clipboard. Every other request asks, including camera, microphone, and devices such as USB, HID, and serial
+ports. Only you can answer: a CodingAgent cannot answer a permission prompt, even while it operates the page.
+
+Kavor remembers your answer for each site, whether you allowed or denied it, so the site is not asked again. A site is
+an origin: its scheme, host, and port. `localhost:3000` and `localhost:5173` are two different sites. When a page embeds
+a frame from another site, the prompt names both sites, and the answer is remembered for that pair.
+
+To review or revoke remembered answers, open **Settings → Web Browser** and find **Site permissions**. After you remove
+an answer, reload the page to be asked again. Clearing cookies and site data in **Browser data** does not remove
+remembered permissions; they are removed only in **Site permissions**.
+
+A request that ends without your answer is not remembered. For example, a request still waiting when its tab hibernates
+is denied, and the site can ask again later. Screen sharing is not available in this version, so a page cannot share
+your screen in the Web Browser.
+
 ### Background pages can hibernate
 
 Page hibernation is off by default. To turn it on, open **Settings → Web Browser**, turn on

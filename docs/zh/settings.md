@@ -40,9 +40,9 @@ Workspace 保存。
 | 分类 | 组 | 包含内容 |
 | --- | --- | --- |
 | **Details & roots** | Workspace | **Workspace details**（显示在顶部栏和 Workspace 选择器中的名称，以及 Workspace 根文件夹）、**Documentation roots** 和 **Diagrams folder**。 |
-| **Appearance & performance** | Kavor | **Performance profile**，用于在整个 Kavor 中限制可选效果；以及按 Workspace 保存的 **Workspace effects**。 |
+| **Appearance & performance** | Kavor | **Performance profile**，用于在整个 Kavor 中限制可选效果；以及按 Workspace 保存的 **Workspace effects**。**Reduced** 以及渲染受限时的 **Auto** 还会在新的 Terminal 中保留 2,000 行历史，并且不在 Terminal 内显示图片。 |
 | **Agents** | Kavor | 空闲 CodingAgents 的休眠。 |
-| **Web Browser** | Kavor | **Browser data**，用于清除 Web Browsers 共享 profile 中的历史记录、缓存文件、cookies 和网站数据；以及后台页面的休眠。 |
+| **Web Browser** | Kavor | **Browser data**，用于清除 Web Browsers 共享 profile 中的历史记录、缓存文件、cookies 和网站数据；**Site permissions**（已记住回答的列表，在此查看和撤销）；以及后台页面的休眠。 |
 | **Storage & retention** | Kavor | 每类数据的保留上限和手动清理。参见 [Storage & retention](#storage-retention)。 |
 | **Privacy** | Kavor | 系统通知中 agent 最后一条回复的预览，以及匿名使用情况和性能分析数据的发送。 |
 | **System** | Kavor | **Background operation**、**Software update**（包括 **Include unstable releases**）和构建信息。 |

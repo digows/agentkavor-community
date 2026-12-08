@@ -129,6 +129,16 @@ snapshot 可能省略 cross-origin frame，console 和网络历史也有界限�
 在同一窗口切换 Workspace 时，Kavor 会保留当前页面。即使另一个 Workspace 可见，连接的 CodingAgent 也可以
 继续操作该页面。关闭标签页、删除 Node 或结束 session 会终止这种连续性。
 
+### 网站权限
+
+当页面请求权限时，例如摄像头、麦克风、位置、通知或设备，Kavor 会在 Web Browser 中显示提示。未经你同意，不会授予任何权限。唯一的例外是页面向剪贴板写入经过清理的文本。其他所有请求都会询问，包括摄像头、麦克风，以及 USB、HID 和串口等设备。只有你可以作答：即使 CodingAgent 正在操作页面，也不能回应权限提示。
+
+Kavor 会为每个网站记住你的回答，无论你是允许还是拒绝，因此不会再次询问该网站。网站即 origin，由协议、主机和端口组成：`localhost:3000` 和 `localhost:5173` 是两个不同的网站。当页面嵌入来自另一网站的框架时，提示会同时注明两个网站，回答则针对这一组合记住。
+
+要查看或撤销已记住的回答，请打开 **Settings → Web Browser**，找到 **Site permissions**。移除某个回答后，需要重新加载页面才会再次被询问。在 **Browser data** 中清除 cookies 和网站数据并不会删除已记住的权限，只能在 **Site permissions** 中删除。
+
+未得到你回答即结束的请求不会被记住。例如，标签页休眠时仍在等待的请求会被拒绝，网站之后可以再次询问。本版本不提供屏幕共享，因此页面无法在 Web Browser 中共享你的屏幕。
+
 ### 后台页面可以休眠
 
 页面休眠默认关闭。要开启它，请打开 **Settings → Web Browser**，开启 **Hibernate background pages** 并选择时长：1 h、2 h、4 h、8 h 或 24 h。开启时默认已选中 2 h。该设置适用于所有 WebBrowsers；没有按 Node 设置的规则。
