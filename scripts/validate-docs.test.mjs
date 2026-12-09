@@ -28,7 +28,7 @@ async function advanceRelease(sourceDirectory, baseSourceDirectory = resolve('do
 
 test('validates the complete released corpus', async () => {
   const result = await validateDocumentation(resolve('docs'))
-  assert.deepEqual(result, { locales: 7, pages: 343, releases: 26 })
+  assert.deepEqual(result, { locales: 7, pages: 350, releases: 27 })
 
   for (const locale of ['en', 'pt-br', 'es', 'fr', 'zh', 'ja', 'ru']) {
     const source = await readFile(join('docs', locale, 'what-is-kavor.md'), 'utf8')
@@ -39,7 +39,7 @@ test('validates the complete released corpus', async () => {
 
 test('accepts tutorial as a first-class documentation kind', async () => {
   const result = await validateDocumentation(resolve('docs'))
-  assert.equal(result.pages, 343)
+  assert.equal(result.pages, 350)
   for (const locale of ['en', 'pt-br', 'es', 'fr', 'zh', 'ja', 'ru']) {
     const source = await readFile(join('docs', locale, 'first-loop.md'), 'utf8')
     assert.match(source, /^kind: tutorial$/m)
@@ -125,7 +125,7 @@ test('rejects unsupported page frontmatter instead of silently projecting it', a
 test('rejects an incomplete locale', async () => {
   await withCorpus(async (sourceDirectory) => {
     await rm(join(sourceDirectory, 'ru', 'release-notes', '1.0.0.md'))
-    await assert.rejects(validateDocumentation(sourceDirectory), /must contain exactly 49 cataloged Markdown files/)
+    await assert.rejects(validateDocumentation(sourceDirectory), /must contain exactly 50 cataloged Markdown files/)
   })
 })
 
@@ -223,20 +223,20 @@ test('requires canonical download links in newly added public documents', async 
 
 test('binds a product release to its complete approved English documentation projection', async () => {
   const temporaryDirectory = await mkdtemp(join(tmpdir(), 'kavor-product-release-test-'))
-  const releaseNotesSourcePath = join(temporaryDirectory, 'v3.0.2.md')
+  const releaseNotesSourcePath = join(temporaryDirectory, 'v3.0.3.md')
   try {
     const { releaseId } = parseYaml(await readFile(resolve('docs/catalog.yaml'), 'utf8'))
-    const publicSource = await readFile(resolve('docs/en/release-notes/3.0.2.md'), 'utf8')
+    const publicSource = await readFile(resolve('docs/en/release-notes/3.0.3.md'), 'utf8')
     const frontmatterEnd = publicSource.indexOf('\n---\n', 4)
     await writeFile(releaseNotesSourcePath, publicSource.slice(frontmatterEnd + 5).replace(/^\n+/, ''))
     await assert.doesNotReject(validateProductReleaseProjection(resolve('docs'), {
-      version: '3.0.2',
+      version: '3.0.3',
       releaseNotesSourcePath,
       expectedReleaseId: releaseId,
     }))
-    await writeFile(releaseNotesSourcePath, '# Kavor 3.0.2\n\nDifferent meaning.\n')
+    await writeFile(releaseNotesSourcePath, '# Kavor 3.0.3\n\nDifferent meaning.\n')
     await assert.rejects(validateProductReleaseProjection(resolve('docs'), {
-      version: '3.0.2',
+      version: '3.0.3',
       releaseNotesSourcePath,
       expectedReleaseId: releaseId,
     }), /differ from the approved English documentation projection/)
