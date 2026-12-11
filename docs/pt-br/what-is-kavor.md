@@ -112,7 +112,7 @@ Depois, escolha **What to copy** (o que copiar). Todas as opções vêm marcadas
 
 - **CodingAgents**: cada CodingAgent com o provider, o Role, a conta, a escolha de Git e as configurações. O clone inicia uma sessão nova.
 - **Terminals**: cada Terminal com as configurações. Ele inicia um shell novo.
-- **Web Browsers**: cada Web Browser com os endereços das abas abertas.
+- **Web Browsers**: cada Web Browser com os endereços das abas abertas. Nenhum dado de navegador é copiado; os Web Browsers do clone compartilham os logins de todos os Web Browsers do Kavor.
 - **Sticky Notes**: cada Sticky Note com o conteúdo.
 - **Triggers**: cada Trigger com a agenda e o alvo. Eles sempre chegam **pausados**; ligue-os no clone.
 - **Specifications and files** (Especificações e arquivos): cada Specification, File, Diagram e Text Document Node, com o arquivo no mesmo caminho dentro do destino.
@@ -120,7 +120,7 @@ Depois, escolha **What to copy** (o que copiar). Todas as opções vêm marcadas
 
 As Connections são copiadas quando os dois Nodes são copiados. Uma Connection para um Node que você deixou de fora também fica de fora, e o diálogo informa isso. Um CodingAgent que trabalha no próprio worktree é copiado para a pasta compartilhada do mesmo repositório no destino.
 
-**Nunca copiado:** conversas, mensagens, sessões do provider e saídas de Specification dos CodingAgents; a saída dos Terminals; o histórico de disparos dos Triggers; e o grupo de WhatsApp do Workspace. O clone é outro Workspace, então configure o grupo dele em **Channels**.
+**Nunca copiado:** conversas, mensagens, sessões do provider e saídas de Specification dos CodingAgents; a saída dos Terminals; dados de navegador, pois os Web Browsers do clone usam os logins que compartilham com todos os Web Browsers do Kavor; o histórico de disparos dos Triggers; e o grupo de WhatsApp do Workspace. O clone é outro Workspace, então configure o grupo dele em **Channels**.
 
 Antes de clonar, verifique dois pontos:
 
