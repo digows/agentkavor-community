@@ -279,6 +279,8 @@ A detecção é intencionalmente limitada. O Kavor não detecta um worktree de u
 
 Limitação: os roots são encontrados apenas dentro da pasta do Workspace. Um repositório fora dela não pode ser um root.
 
+**Limitação conhecida:** se a pasta do Workspace passar por um atalho de pasta (symlink), um CodingAgent fixado numa raiz pode não mostrar o item Git na barra de status, e o painel Changes pode listar todas as raízes desse CodingAgent. No Windows, o mesmo pode acontecer se a letra do disco estiver gravada em minúscula. As ações Git continuam agindo na raiz certa. A correção vem na próxima versão.
+
 ## Continue por outro caminho com Fork
 
 **Fork** cria outro CodingAgent a partir do histórico nativo de uma sessão existente. A origem permanece independente;
