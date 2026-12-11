@@ -97,3 +97,30 @@ partagé.
 ![Plusieurs Workspaces Kavor ouverts dans différentes fenêtres](https://media.agentkavor.com/releases/1.3.0/multiple-workspaces/overview.baa20506a993.jpg)
 
 [Téléchargez Kavor](https://download.agentkavor.com/fr) ou consultez les [notes de version](./release-notes/index.md).
+
+## Cloner un Workspace
+
+**Clone Workspace** crée une copie d'un Workspace dans un autre dossier. L'original n'est jamais modifié. Ouvrez-le depuis le panneau des Workspaces dans l'en-tête : chaque ligne de Workspace a l'action **Clone Workspace**, à côté de Open in a new window, Archive et Delete.
+
+La boîte de dialogue demande un nom, qui commence par le nom de la source suivi de « copy », et un **Destination folder** (dossier de destination). Choisissez un dossier existant qu'aucun Workspace n'utilise. La destination ne peut pas être à l'intérieur du dossier du Workspace d'origine, ni le contenir ; Kavor l'indique sous le dossier et garde Clone désactivé tant que vous n'en choisissez pas un autre.
+
+Ensuite, choisissez **What to copy** (Quoi copier). Toutes les options sont cochées à l'ouverture de la boîte de dialogue ; décochez celles dont vous n'avez pas besoin, ou utilisez **Clear all** (Tout décocher) :
+
+- **CodingAgents** : chaque CodingAgent avec son provider, son Role, son compte, son choix Git et ses réglages. Le clone démarre une nouvelle session.
+- **Terminals** : chaque Terminal avec ses réglages. Il démarre un nouveau shell.
+- **Web Browsers** : chaque Web Browser avec les adresses de ses onglets ouverts. Aucune donnée de navigation n'est copiée ; les Web Browsers du clone partagent les connexions de tous les Web Browsers de Kavor.
+- **Sticky Notes** : chaque Sticky Note avec son contenu.
+- **Triggers** : chaque Trigger avec sa planification et sa cible. Ils arrivent toujours **en pause** ; activez-les dans le clone.
+- **Specifications and files** (Spécifications et fichiers) : chaque Specification, File, Diagram et Text Document Node, avec son fichier au même chemin dans la destination.
+- **Workspace settings** (Réglages du Workspace) : réglages de compte, réglages de Handoff, racines de documentation et dossier des diagrammes.
+
+Les Connections sont copiées lorsque leurs deux Nodes le sont. Une Connection vers un Node que vous n'avez pas copié est également omise, et la boîte de dialogue l'indique. Un CodingAgent qui travaille dans son propre worktree est copié dans le dossier partagé du même dépôt, dans la destination.
+
+**Jamais copié :** les conversations, messages, sessions de provider et sorties de Specification des CodingAgents ; la sortie des Terminals ; les données de navigation, car les Web Browsers du clone utilisent les connexions qu'ils partagent avec tous les Web Browsers de Kavor ; l'historique des déclenchements des Triggers ; et le groupe WhatsApp du Workspace. Le clone est un autre Workspace : configurez son propre groupe dans **Channels**.
+
+Avant de cloner, vérifiez deux points :
+
+- Si un fichier existe déjà au chemin que le clone écrirait dans la destination, la boîte de dialogue liste ces chemins et le bouton de confirmation affiche **Clone and overwrite N files** (Cloner et remplacer N fichiers). Les fichiers remplacés sont écrasés.
+- Une Specification, un File, un Diagram ou un Text Document Node dont le fichier se trouve hors du dossier du Workspace ne peut pas être cloné. La boîte de dialogue indique ce Node ; décochez **Specifications and files** pour cloner sans lui.
+
+Le clone est tout ou rien. En cas d'échec, Kavor annule tout ce qu'il a écrit, y compris les fichiers qu'il avait remplacés, et laisse l'original inchangé. Une fois terminé, la fenêtre bascule vers le clone et affiche une notification ; rien ne démarre seul.

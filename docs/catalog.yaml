@@ -398,7 +398,7 @@ documents:
     path: what-is-kavor.md
     status: published
     introducedIn: 1.0.0
-    lastVerifiedIn: 2.0.0
+    lastVerifiedIn: 3.0.5
     owner: Kavor
     searchable: true
     agentReadable: true
@@ -486,7 +486,7 @@ documents:
     path: coding-agent.md
     status: published
     introducedIn: 1.4.0
-    lastVerifiedIn: 2.4.4
+    lastVerifiedIn: 3.0.5
     owner: Kavor
     searchable: true
     agentReadable: true

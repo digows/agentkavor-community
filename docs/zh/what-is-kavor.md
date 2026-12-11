@@ -88,3 +88,30 @@ Canvas 组织工作；**Agent Kavor** 让你通过 **Channels** 继续与 Coding
 ![多个 Kavor Workspaces 在不同窗口中打开](https://media.agentkavor.com/releases/1.3.0/multiple-workspaces/overview.baa20506a993.jpg)
 
 [下载 Kavor](https://download.agentkavor.com/zh)，或阅读[发行说明](./release-notes/index.md)。
+
+## 克隆 Workspace
+
+**Clone Workspace** 会把一个 Workspace 复制到另一个文件夹。原始 Workspace 永远不会被修改。从顶部的 Workspaces 面板打开它：每个 Workspace 行都有 **Clone Workspace** 操作，位于 Open in a new window、Archive 和 Delete 旁边。
+
+对话框会要求填写名称（默认为源名称加上 "copy"）以及 **Destination folder**（目标文件夹）。请选择一个已存在且未被任何 Workspace 使用的文件夹。目标不能位于原 Workspace 文件夹内，也不能包含它；Kavor 会在文件夹下方说明，并保持 Clone 禁用，直到你选择另一个文件夹。
+
+然后选择 **What to copy**（复制内容）。打开对话框时所有选项都已勾选；取消你不需要的选项，或使用 **Clear all**（全部清除）：
+
+- **CodingAgents**：每个 CodingAgent，包括其 provider、Role、账户、Git 选择和设置。克隆会启动一个新会话。
+- **Terminals**：每个 Terminal 及其设置。它会启动一个新 shell。
+- **Web Browsers**：每个 Web Browser 及其已打开标签页的地址。不会复制任何浏览器数据；克隆中的 Web Browsers 与 Kavor 中所有 Web Browsers 共享登录状态。
+- **Sticky Notes**：每个 Sticky Note 及其内容。
+- **Triggers**：每个 Trigger 及其计划和目标。它们总是以**暂停**状态到达；请在克隆中手动开启。
+- **Specifications and files**（规范与文件）：每个 Specification、File、Diagram 和 Text Document Node，其文件会放在目标中的相同路径。
+- **Workspace settings**（Workspace 设置）：账户设置、Handoff 设置、文档根目录和图表文件夹。
+
+当 Connection 的两端 Node 都被复制时，该 Connection 也会被复制。指向未复制 Node 的 Connection 会被省略，对话框会说明这一点。在自己的 worktree 中工作的 CodingAgent 会被复制到目标中同一仓库的共享文件夹。
+
+**从不复制：**CodingAgent 的对话、消息、provider 会话和 Specification 输出；Terminal 输出；浏览器数据，因为克隆中的 Web Browsers 使用它们与 Kavor 中所有 Web Browsers 共享的登录状态；Trigger 的触发历史；以及 Workspace 的 WhatsApp 群组。克隆是另一个 Workspace，请在 **Channels** 中为它设置自己的群组。
+
+克隆前请检查两点：
+
+- 如果目标中已经存在克隆将写入的路径上的文件，对话框会列出这些路径，确认按钮会显示 **Clone and overwrite N files**（克隆并覆盖 N 个文件）。被覆盖的文件会被替换。
+- 文件位于 Workspace 文件夹之外的 Specification、File、Diagram 或 Text Document Node 无法被克隆。对话框会指出该 Node；取消 **Specifications and files** 即可在不包含它的情况下克隆。
+
+克隆要么全部完成，要么全部不做。如果失败，Kavor 会撤销它写入的所有内容，包括它覆盖过的文件，并保持原始 Workspace 不变。完成后，窗口会切换到克隆并显示通知；不会自动启动任何东西。
