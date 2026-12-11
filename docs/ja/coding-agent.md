@@ -242,6 +242,22 @@ worktree はローカル環境の完全なコピーではありません。イ�
 
 worktree の削除と Node の削除は異なります。別の CodingAgent が参照している worktree の削除や完了処理は拒否されます。フォルダーが Kavor の外で削除された場合は、Git の状態を確認し、関連付けを復旧してから続けます。
 
+## 複数の Git roots を扱う
+
+Workspace のフォルダには複数のリポジトリを置けます。Kavor は確認したリポジトリをそれぞれ Workspace の **Git root** として扱い、各 root がブランチ、変更、コミット、リモート操作を個別に持ちます。Workspace のフォルダ自体が 1 つのリポジトリで、入れ子のリポジトリがない場合は、今日の単一リポジトリの表示のままです。
+
+**root を検出して確定する。** Kavor は Workspace のフォルダ内のリポジトリを探し、**Detected**（検出済み）に相対パス（例: `kavor-web/packages/ui-kit`）付きで一覧表示します。**Add**（追加）を選ぶまで、ディスク上には何も変わりません。Add を選ぶとそのリポジトリが root になり、選択されます。検出されなかったリポジトリを追加するには **Add root…** を使います。Workspace のフォルダを開いたフォルダ選択ダイアログが表示されます。Kavor は Workspace の外のフォルダ、リポジトリではないフォルダ、すでに root であるフォルダを拒否します。
+
+検出の範囲は意図的に限られています。Kavor は root の worktree（CodingAgent が管理する worktree を含む）を root として検出せず、Git の submodule は親リポジトリが管理するため無視します。含むリポジトリが無視しているフォルダ（`node_modules` やビルド出力など）はスキップし、固定の深さで探索を止めます。検出されたリポジトリは追加するまで一覧に残り、取り除く操作はありません。あとから現れたリポジトリ（クローン後など）は検出済みとして表示されるだけで、何もブロックしません。
+
+**root を削除する。** **Remove root**（root を削除）はリポジトリを Workspace の一覧から外し、**Detected** に戻します。ファイルはディスク上に残ります。CodingAgent が固定されている root は削除できず、Kavor はそれらの CodingAgent の名前を示すので、先に移動するか固定を解除してください。
+
+**root ごとに作業する。** ブランチセレクタは **Repositories**（リポジトリ）列にすべての root を並べ、各 root の状態と同期状態を表示します。root を選ぶと Git の操作、参照、検索、アクションがその root に限定され、他の root は変わりません。Kavor は複数の root で同時にブランチを切り替えたり作成したりすることはありません。**Changes**（変更）では、各 root が Staged、Unstaged、Conflicts の上の 1 グループになり、ブランチとファイル数を表示します。作成欄には選択中の root とブランチを示す **Commit to** が表示され、コミットはその root でステージされたファイルだけを含みます。**Commit + Push** はその root だけを push します。ステータスバーには、すべての root のうち最も悪い状態と、検出済みリポジトリの数が表示されます。
+
+**CodingAgent の root を選ぶ。** 既定では、CodingAgent は Workspace のフォルダで開き、すべてのプロジェクトを参照できます。その Git 状態と変更は root ごとに表示されます。Git Root のポップオーバーでは、CodingAgent を 1 つの root に固定できます。固定先は、その root の共有チェックアウトか、その worktree のどちらかです。固定すると、CodingAgent はその root または worktree で開き、Changes にはその root だけが表示されます。root を変更すると CodingAgent は再起動し、provider が対応していれば同じセッションを再開します。すでに選択を無効にしている作業中の状態は、引き続き適用されます。
+
+制限：root は Workspace のフォルダ内でのみ検出されます。その外にあるリポジトリは root にできません。
+
 ## Fork で別の道を試す
 
 **Fork** は既存セッションのネイティブ履歴から別の CodingAgent を作ります。元のセッションは独立したままで、新しい Node は別のセッション識別子と、Fork の依頼元への Connection を持ちます。

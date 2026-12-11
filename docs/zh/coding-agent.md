@@ -219,6 +219,22 @@ worktree 不是本地环境的完整副本。已安装依赖和未跟踪文件�
 
 删除 worktree 不等于删除它的 Node。Kavor 会拒绝删除或完成仍被其他 CodingAgent 引用的 worktree。如果文件夹在 Kavor 之外被删除，请先检查 Git 状态并恢复关联，再继续工作。
 
+## 使用多个 Git roots
+
+一个 Workspace 文件夹可以包含多个仓库。Kavor 会把你确认的每个仓库视为 Workspace 的一个 **Git root**，每个 root 各自拥有分支、变更、提交和远程操作。如果 Workspace 文件夹本身就是一个仓库且没有嵌套仓库，它仍保持今天的单仓库布局。
+
+**检测并确认 root。** Kavor 会在 Workspace 文件夹内查找仓库，并在 **Detected**（已检测）下列出它们，同时显示相对路径，例如 `kavor-web/packages/ui-kit`。在你选择 **Add**（添加）之前，磁盘上不会有任何变化；添加后，该仓库成为 root 并被选中。若要添加未被检测到的仓库，请使用 **Add root…**（添加 root…），它会在 Workspace 文件夹处打开文件夹选择器。Kavor 会拒绝 Workspace 之外的文件夹、不是仓库的文件夹，以及已经是 root 的文件夹。
+
+检测范围有意受到限制。Kavor 不会把 root 的 worktree（包括 CodingAgent 托管的 worktree）检测为 root，并会忽略 Git submodule，因为它们由父仓库管理。它会跳过所在仓库已忽略的文件夹，例如 `node_modules` 或构建输出，并在固定深度处停止。已检测的仓库会一直列出，直到你添加它；没有忽略操作。之后出现的仓库（例如克隆之后）会显示为已检测，且不会阻塞任何操作。
+
+**移除 root。** **Remove root**（移除 root）会把仓库从 Workspace 列表中移除，并使其回到 **Detected**。它的文件保留在磁盘上。如果某个 root 上固定了 CodingAgent，Kavor 会拒绝移除该 root，并列出这些 CodingAgent，以便你先将它们移走或解除固定。
+
+**按 root 工作。** 分支选择器会在 **Repositories**（仓库）栏中列出所有 root，并显示每个 root 的状态和同步情况。选择某个 root 会把 Git 控件、引用、搜索和操作限定到该 root；其他 root 不会改变。Kavor 永远不会同时在多个 root 中切换或创建分支。在 **Changes**（变更）中，每个 root 都是位于 Staged、Unstaged 和 Conflicts 之上的一个组，显示其分支和文件数量。编辑区会显示 **Commit to**（提交到），并标明所选 root 和分支；提交只包含该 root 已暂存的文件。**Commit + Push** 只推送该 root。状态栏会显示所有 root 中最差的状态以及已检测仓库的数量。
+
+**为 CodingAgent 选择 root。** 默认情况下，CodingAgent 会在 Workspace 文件夹中打开，并能看到所有项目；其 Git 状态和变更按 root 分别显示。在其 Git Root 弹出层中，你可以把 CodingAgent 固定到某个 root，无论是该 root 的共享检出，还是它的某个 worktree。之后它会在该 root 或 worktree 中打开，Changes 也只显示该 root。更改 root 会重启 CodingAgent，并在 provider 支持时恢复同一会话。已经禁用该选项的忙碌状态仍然有效。
+
+限制：root 只会在 Workspace 文件夹内查找。Workspace 之外的仓库不能成为 root。
+
 ## 用 Fork 探索另一条路径
 
 **Fork** 从现有会话的原生历史创建另一个 CodingAgent。源会话保持独立；新 Node 拥有不同的会话身份，并与 Fork 请求方建立一条 Connection。

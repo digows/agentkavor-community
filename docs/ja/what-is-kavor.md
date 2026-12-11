@@ -94,3 +94,30 @@ CodingAgent 自身に構造づくりを手伝わせたい場合は、[CodingAgen
 ![異なるウィンドウで開かれた複数の Kavor Workspaces](https://media.agentkavor.com/releases/1.3.0/multiple-workspaces/overview.baa20506a993.jpg)
 
 [Kavor をダウンロード](https://download.agentkavor.com/ja)するか、[リリースノート](./release-notes/index.md)をお読みください。
+
+## Workspace を複製する
+
+**Clone Workspace** は Workspace の複製を別のフォルダに作ります。元の Workspace は変更されません。ヘッダーの Workspaces パネルから開きます。各 Workspace の行には、Open in a new window、Archive、Delete と並んで **Clone Workspace** の操作があります。
+
+ダイアログでは名前と **Destination folder**（保存先フォルダ）を指定します。名前は元の名前に "copy" を付けた値で始まります。保存先には、どの Workspace も使っていない既存のフォルダを選びます。保存先は元の Workspace のフォルダの内側にも、そのフォルダを含むものにもできません。Kavor はフォルダの下にその旨を表示し、別のフォルダを選ぶまで Clone を無効のままにします。
+
+次に **What to copy**（コピーする内容）を選びます。ダイアログを開くと、すべてのオプションがオンになっています。不要なものはオフにするか、**Clear all**（すべて解除）を使ってください。
+
+- **CodingAgents**: 各 CodingAgent を、その provider、Role、アカウント、Git の選択、設定とともにコピーします。複製では新しいセッションを開始します。
+- **Terminals**: 各 Terminal を設定とともにコピーします。新しいシェルを開始します。
+- **Web Browsers**: 各 Web Browser を、開いているタブのアドレスとともにコピーします。ブラウザのデータはコピーされません。複製の Web Browsers は、Kavor のすべての Web Browser とログインを共有します。
+- **Sticky Notes**: 各 Sticky Note を内容とともにコピーします。
+- **Triggers**: 各 Trigger を、スケジュールと対象とともにコピーします。複製では常に**一時停止**の状態になります。複製で手動で再開してください。
+- **Specifications and files**（仕様とファイル）: 各 Specification、File、Diagram、Text Document Node を、保存先の同じパスにあるファイルとともにコピーします。
+- **Workspace settings**（Workspace の設定）: アカウント設定、Handoff の設定、ドキュメントのルート、図のフォルダをコピーします。
+
+Connection は、両端の Node がどちらもコピーされたときにコピーされます。コピーされない Node への Connection は省かれ、ダイアログにその旨が表示されます。独自の worktree で作業していた CodingAgent は、保存先にある同じリポジトリの共有フォルダにコピーされます。
+
+**コピーされないもの:** CodingAgent の会話、メッセージ、provider のセッション、Specification の出力。Terminal の出力。ブラウザのデータ（複製の Web Browsers は、Kavor のすべての Web Browser と共有するログインを使います）。Trigger の実行履歴。Workspace の WhatsApp グループ。複製は別の Workspace なので、**Channels** で複製用のグループを設定してください。
+
+複製する前に、次の 2 点を確認してください。
+
+- 複製が書き込むパスに、保存先のファイルがすでにある場合、ダイアログはそのパスを一覧表示し、確認ボタンには **Clone and overwrite N files**（N 個のファイルを複製して上書き）と表示されます。上書きされるファイルは置き換えられます。
+- ファイルが Workspace のフォルダの外にある Specification、File、Diagram、Text Document Node は複製できません。ダイアログはその Node を示します。その Node を除いて複製するには **Specifications and files** をオフにしてください。
+
+複製は全部成功するか、まったく行われないかのどちらかです。失敗した場合、Kavor は上書きしたファイルも含め、書き込んだものをすべて元に戻し、元の Workspace は変更されません。完了すると、ウィンドウは複製に切り替わり、通知が表示されます。何も自動的には開始されません。
