@@ -235,6 +235,8 @@ worktree 不是本地环境的完整副本。已安装依赖和未跟踪文件�
 
 限制：root 只会在 Workspace 文件夹内查找。Workspace 之外的仓库不能成为 root。
 
+**已知限制：**如果 Workspace 文件夹经过文件夹快捷方式（symlink），固定到某个 root 的 CodingAgent 可能不会在状态栏中显示 Git 项，并且 Changes 面板可能为该 CodingAgent 列出所有 root。在 Windows 上，如果驱动器号以小写形式保存，也可能出现同样的情况。Git 操作仍会作用于正确的 root。修复将在下一个版本中提供。
+
 ## 用 Fork 探索另一条路径
 
 **Fork** 从现有会话的原生历史创建另一个 CodingAgent。源会话保持独立；新 Node 拥有不同的会话身份，并与 Fork 请求方建立一条 Connection。
