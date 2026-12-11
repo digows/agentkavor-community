@@ -263,6 +263,22 @@ A remoção de um worktree é diferente de remover seu Node. O Kavor recusa remo
 referenciado por outro CodingAgent. Se a pasta foi removida fora do Kavor, revise o estado Git e recupere a associação
 antes de continuar.
 
+## Trabalhe com vários Git roots
+
+Uma pasta de Workspace pode conter mais de um repositório. O Kavor trata cada repositório que você confirma como um **Git root** do Workspace, e cada root mantém sua própria branch, mudanças, commits e operações remotas. Uma pasta de Workspace que é um único repositório, sem repositórios aninhados, mantém o layout de repositório único de hoje.
+
+**Detecte e confirme roots.** O Kavor procura repositórios dentro da pasta do Workspace e os lista em **Detected** (Detectados), com o caminho relativo, como `kavor-web/packages/ui-kit`. Nada muda no disco até você escolher **Add** (Adicionar), que transforma o repositório em root e o seleciona. Para adicionar um repositório que não foi detectado, use **Add root…** (Adicionar root…), que abre o seletor de pastas na pasta do Workspace. O Kavor recusa uma pasta fora do Workspace, uma pasta que não é repositório e uma pasta que já é root.
+
+A detecção é intencionalmente limitada. O Kavor não detecta um worktree de um root, incluindo o worktree gerenciado de um CodingAgent, e ignora submódulos Git, porque o repositório pai os gerencia. Ele pula pastas que o repositório que as contém ignora, como `node_modules` ou saídas de build, e para em uma profundidade fixa. Um repositório detectado continua listado até você adicioná-lo; não há ação de descartar. Um repositório que aparece depois, por exemplo após um clone, aparece como detectado e nunca bloqueia nada.
+
+**Remova um root.** **Remove root** (Remover root) tira o repositório da lista do Workspace e o devolve para **Detected**. Os arquivos permanecem no disco. O Kavor recusa remover um root ao qual um CodingAgent está fixado e informa quais CodingAgents são, para que você os mova ou desvincule antes.
+
+**Trabalhe por root.** O seletor de branch lista todos os roots em uma coluna **Repositories** (Repositórios), com o estado e a sincronização de cada um. Selecionar um root restringe os controles Git, as referências, a busca e as ações a esse root; os outros roots não mudam. O Kavor nunca troca nem cria uma branch em vários roots ao mesmo tempo. Em **Changes** (Mudanças), cada root é um grupo acima de Staged, Unstaged e Conflicts, com a própria branch e contagem de arquivos. O compositor mostra **Commit to** (Commit em) com o root e a branch selecionados, e um commit leva apenas os arquivos staged desse root. **Commit + Push** envia apenas esse root. A barra de status mostra o pior estado entre os roots e a contagem de repositórios detectados.
+
+**Escolha um root para um CodingAgent.** Por padrão, um CodingAgent abre na pasta do Workspace e enxerga todos os projetos; o estado Git e as mudanças dele aparecem por root. No popover Git Root dele, você pode fixar o CodingAgent a um root, no checkout desse root ou em um dos seus worktrees. Ele então abre nesse root ou worktree, e Changes mostra só esse root. Mudar o root reinicia o CodingAgent e retoma a mesma sessão quando o provider permite. Os estados ocupados que já desabilitam a escolha continuam valendo.
+
+Limitação: os roots são encontrados apenas dentro da pasta do Workspace. Um repositório fora dela não pode ser um root.
+
 ## Continue por outro caminho com Fork
 
 **Fork** cria outro CodingAgent a partir do histórico nativo de uma sessão existente. A origem permanece independente;
