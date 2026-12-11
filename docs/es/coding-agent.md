@@ -268,6 +268,8 @@ La detección es deliberadamente limitada. Kavor no detecta un worktree de un ro
 
 Limitación: los roots solo se encuentran dentro de la carpeta del Workspace. Un repositorio fuera de ella no puede ser un root.
 
+**Limitación conocida:** si la carpeta del Workspace pasa por un acceso directo de carpeta (symlink), un CodingAgent fijado a un root puede no mostrar el elemento Git en la barra de estado, y el panel Changes puede listar todos los roots para ese CodingAgent. En Windows, puede ocurrir lo mismo si la letra de la unidad está guardada en minúscula. Las acciones Git siguen actuando sobre el root correcto. La corrección llega en la próxima versión.
+
 ## Continúa por otro camino con Fork
 
 **Fork** crea otro CodingAgent a partir del historial nativo de una sesión existente. El origen sigue siendo independiente; el Node nuevo recibe otra identidad de sesión y una Connection con quien solicitó el Fork.

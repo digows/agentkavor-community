@@ -261,6 +261,8 @@ Detection is deliberately limited. Kavor does not detect a worktree of a root, i
 
 Limitation: roots are found only inside the Workspace folder. A repository outside it cannot be a root.
 
+**Known limitation:** if the Workspace folder goes through a folder shortcut (symlink), a CodingAgent fixed to a root may not show its Git item in the status bar, and the Changes panel may list all roots for that CodingAgent. On Windows, the same can happen if the drive letter is stored in lowercase. Git actions still act on the right root. The fix comes in the next version.
+
 ## Continue along another path with Fork
 
 **Fork** creates another CodingAgent from an existing session's native history. The source remains independent; the new Node receives a different session identity and a Connection to whoever requested the Fork.

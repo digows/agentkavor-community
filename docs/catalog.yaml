@@ -1,8 +1,8 @@
 schemaVersion: 1
-releaseId: docs-2026-12-11.2
+releaseId: docs-2026-12-11.3
 sourceRepository: digows/agentkavor-community
 currentProductVersion: 3.0.6
-previousReleaseId: docs-2026-12-11.1
+previousReleaseId: docs-2026-12-11.2
 locales:
   - slug: en
     languageTag: en
