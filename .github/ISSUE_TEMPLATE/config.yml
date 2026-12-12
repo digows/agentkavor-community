@@ -4,11 +4,11 @@ contact_links:
     url: https://download.agentkavor.com
     about: Get the latest Kavor build for your platform.
   - name: Share an idea
-    url: https://github.com/digows/agentkavor-community/discussions/categories/ideas
+    url: https://github.com/agentkavor/community/discussions/categories/ideas
     about: Propose and discuss improvements with the community.
   - name: Ask the community
-    url: https://github.com/digows/agentkavor-community/discussions/categories/q-a
+    url: https://github.com/agentkavor/community/discussions/categories/q-a
     about: Ask a usage or workflow question.
   - name: Report a security vulnerability
-    url: https://github.com/digows/agentkavor-community/security/advisories/new
+    url: https://github.com/agentkavor/community/security/advisories/new
     about: Report security concerns privately. Never disclose them in a public Issue.

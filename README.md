@@ -8,7 +8,7 @@ disposable chat sessions.
 
 [Download Kavor](https://download.agentkavor.com) · [Visit agentkavor.com](https://agentkavor.com) ·
 [Read the Docs](https://agentkavor.com/en/docs) ·
-[Join the Discussions](https://github.com/digows/agentkavor-community/discussions) ·
+[Join the Discussions](https://github.com/agentkavor/community/discussions) ·
 [Follow Building Kavor](building-kavor/README.md)
 
 [![Kavor workflow coordinating coding agents, a Specification, terminals, Connections, and reviewed work on one Canvas](https://media.agentkavor.com/demos/canvas-overview/workspace.8f917eaa5261.jpg)](https://agentkavor.com/en/videos/overview)
@@ -44,7 +44,7 @@ The first track investigates **Visible Agent Capabilities**: coding agents alrea
 plugins, MCP servers, and connections, but can the person using them clearly see and control what each agent can do?
 
 [Read the Visible Agent Capabilities track](building-kavor/visible-agent-capabilities/README.md) ·
-[Join the first Building Kavor Discussion](https://github.com/digows/agentkavor-community/discussions/2)
+[Join the first Building Kavor Discussion](https://github.com/agentkavor/community/discussions/2)
 
 ## Get involved
 
@@ -53,11 +53,11 @@ You do not need to write product code to help shape Kavor.
 | If you want to… | Go here |
 | --- | --- |
 | Follow current product experiments | [Building Kavor](building-kavor/README.md) |
-| Suggest a workflow or feature | [Ideas](https://github.com/digows/agentkavor-community/discussions/categories/ideas) |
-| Ask how something works | [Q&A](https://github.com/digows/agentkavor-community/discussions/categories/q-a) |
-| Share what you built or learned | [Show and tell](https://github.com/digows/agentkavor-community/discussions/categories/show-and-tell) |
-| Report a reproducible problem | [Bug report](https://github.com/digows/agentkavor-community/issues/new?template=bug-report.yml) |
-| Report a vulnerability | [Private vulnerability report](https://github.com/digows/agentkavor-community/security/advisories/new) |
+| Suggest a workflow or feature | [Ideas](https://github.com/agentkavor/community/discussions/categories/ideas) |
+| Ask how something works | [Q&A](https://github.com/agentkavor/community/discussions/categories/q-a) |
+| Share what you built or learned | [Show and tell](https://github.com/agentkavor/community/discussions/categories/show-and-tell) |
+| Report a reproducible problem | [Bug report](https://github.com/agentkavor/community/issues/new?template=bug-report.yml) |
+| Report a vulnerability | [Private vulnerability report](https://github.com/agentkavor/community/security/advisories/new) |
 
 Ideas start as Discussions so people can add context, challenge assumptions, and vote. Confirmed bugs belong in
 Issues. Security reports must remain private.
