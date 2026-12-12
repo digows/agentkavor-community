@@ -16,7 +16,7 @@ We are exploring how Kavor can make an agent's capabilities visible, attachable,
 Node—without collapsing instructions, executable tools, credentials, and authorization into one vague concept.
 
 [Follow the Visible Agent Capabilities track](visible-agent-capabilities/README.md) and
-[join the inaugural Discussion](https://github.com/digows/agentkavor-community/discussions/2).
+[join the inaugural Discussion](https://github.com/agentkavor/community/discussions/2).
 
 ## How a track works
 
@@ -37,6 +37,6 @@ English is the default language for Building Kavor. Contributions and conversati
 
 ## Join in
 
-- [Browse Kavor Discussions](https://github.com/digows/agentkavor-community/discussions)
-- [Share an idea](https://github.com/digows/agentkavor-community/discussions/categories/ideas)
-- [Ask a question](https://github.com/digows/agentkavor-community/discussions/categories/q-a)
+- [Browse Kavor Discussions](https://github.com/agentkavor/community/discussions)
+- [Share an idea](https://github.com/agentkavor/community/discussions/categories/ideas)
+- [Ask a question](https://github.com/agentkavor/community/discussions/categories/q-a)

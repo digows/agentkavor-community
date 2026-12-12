@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url'
 import { parse as parseYaml } from 'yaml'
 
 const supportedLocales = ['en', 'pt-br', 'es', 'fr', 'zh', 'ja', 'ru']
+// Release notes published before the move to the agentkavor organization keep their original repository name.
+const sourceRepositories = ['agentkavor/community', 'digows/agentkavor-community']
 const expectedLanguageTags = new Map([
   ['en', 'en'],
   ['pt-br', 'pt-BR'],
@@ -178,7 +180,7 @@ function compareSemverDescending(left, right) {
 
 function validateCatalog(catalog) {
   assert(catalog?.schemaVersion === 1, 'catalog.yaml must use schemaVersion 1.')
-  assert(catalog.sourceRepository === 'digows/agentkavor-community', 'catalog.yaml has an invalid sourceRepository.')
+  assert(sourceRepositories.includes(catalog.sourceRepository), 'catalog.yaml has an invalid sourceRepository.')
   assert(/^docs-\d{4}-\d{2}-\d{2}\.\d+$/.test(catalog.releaseId), 'catalog.yaml has an invalid releaseId.')
   assert(/^\d+\.\d+\.\d+$/.test(catalog.currentProductVersion), 'catalog.yaml has an invalid currentProductVersion.')
   assert(catalog.previousReleaseId === null || /^docs-\d{4}-\d{2}-\d{2}\.\d+$/.test(catalog.previousReleaseId), 'catalog.yaml has an invalid previousReleaseId.')
@@ -220,7 +222,7 @@ function validateCatalog(catalog) {
       assert(/^\d+\.\d+\.\d+$/.test(document.version), `Release note ${document.id} has an invalid version.`)
       assert(!Number.isNaN(Date.parse(document.publishedAt)), `Release note ${document.id} has an invalid publishedAt.`)
       assert(typeof document.prerelease === 'boolean', `Release note ${document.id} has an invalid prerelease flag.`)
-      assert(document.sourceUrl === `https://github.com/digows/agentkavor-community/releases/tag/v${document.version}`, `Release note ${document.id} has an invalid sourceUrl.`)
+      assert(sourceRepositories.some((repository) => document.sourceUrl === `https://github.com/${repository}/releases/tag/v${document.version}`), `Release note ${document.id} has an invalid sourceUrl.`)
       assert(/^[a-f0-9]{64}$/.test(document.sourceBodySha256), `Release note ${document.id} has an invalid source hash.`)
     } else {
       assert(releaseFields.every((field) => document[field] === undefined), `Only release notes may contain release metadata: ${document.id}.`)

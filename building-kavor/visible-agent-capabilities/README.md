@@ -100,4 +100,4 @@ but they introduce separate runtime and interaction problems that would obscure 
 - Which real integration would expose the weakest part of this model?
 
 Follow the track here and
-[join the Building Kavor Discussion](https://github.com/digows/agentkavor-community/discussions/2).
+[join the Building Kavor Discussion](https://github.com/agentkavor/community/discussions/2).
